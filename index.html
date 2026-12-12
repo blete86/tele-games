@@ -151,10 +151,10 @@
             color: var(--accent);
             box-shadow: none;
         }
-        .btn-outline:hover, .btn-outline.active-btn { background: var(--accent); color: #05080f; }
+        .btn-outline:hover { background: var(--accent); color: #05080f; }
         .btn-danger { background: #ef4444; color: white; box-shadow: 0 0 10px rgba(239,68,68,0.4); }
 
-        /* PANELES DESPLEGABLES SEPARADOS (APIs vs IMPORTAR TXT) */
+        /* PANELES DESPLEGABLES SEPARADOS */
         .drawer-panel {
             background: var(--bg-secondary);
             margin: 20px 5% 0 5%;
@@ -495,15 +495,15 @@
 <header>
     <div class="logo">🎮 TELE<span class="neon">GAMES</span></div>
     <div class="controls">
-        <input type="text" id="searchInput" placeholder="🔍 Buscar título o género..." oninput="renderFilteredGames()">
-        <select id="themeSelector" onchange="changeTheme(this.value)" title="Cambiar Estilo Gaming">
+        <input type="text" id="searchInput" placeholder="🔍 Buscar título o género...">
+        <select id="themeSelector" title="Cambiar Estilo Gaming">
             <option value="cyberpunk">⚡ Cyberpunk Neon</option>
             <option value="crimson">🔥 Crimson Rogue</option>
             <option value="emerald">☣️ Matrix Emerald</option>
             <option value="vaporwave">👾 Synthwave Purple</option>
         </select>
-        <button id="btnToggleImport" class="btn" onclick="togglePanel('importPanel')">📂 Importar TXT</button>
-        <button id="btnToggleApi" class="btn btn-outline" onclick="togglePanel('apiPanel')">🔑 Configurar APIs</button>
+        <button id="btnToggleImport" type="button" class="btn">📂 Importar TXT</button>
+        <button id="btnToggleApi" type="button" class="btn btn-outline">🔑 Configurar APIs</button>
     </div>
 </header>
 
@@ -511,7 +511,7 @@
 <div id="apiPanel" class="drawer-panel">
     <div class="panel-header">
         <h3>🔑 Configuración de Claves API (Almacenamiento Privado Local)</h3>
-        <button class="panel-close" onclick="closeAllPanels()">✕</button>
+        <button id="btnCloseApi" type="button" class="panel-close">✕</button>
     </div>
     <div class="panel-grid">
         <div class="form-item">
@@ -524,7 +524,7 @@
         </div>
     </div>
     <div class="panel-actions">
-        <button class="btn" onclick="saveApiKeys()">💾 Guardar Claves API</button>
+        <button id="btnSaveApi" type="button" class="btn">💾 Guardar Claves API</button>
         <span id="apiFeedback" style="color: var(--accent); font-size: 0.85rem; font-weight: 700;"></span>
     </div>
 </div>
@@ -533,7 +533,7 @@
 <div id="importPanel" class="drawer-panel">
     <div class="panel-header">
         <h3>📂 Importar Lista de Juegos (.TXT)</h3>
-        <button class="panel-close" onclick="closeAllPanels()">✕</button>
+        <button id="btnCloseImport" type="button" class="panel-close">✕</button>
     </div>
     <div class="panel-grid">
         <div class="form-item">
@@ -555,8 +555,8 @@
         </div>
     </div>
     <div class="panel-actions">
-        <button class="btn" onclick="importTxtFile()">🚀 Importar Juegos a la Bóveda</button>
-        <button class="btn btn-danger" onclick="clearLibraryData()">🗑️ Borrar Todos los Juegos</button>
+        <button id="btnImportTxt" type="button" class="btn">🚀 Importar Juegos a la Bóveda</button>
+        <button id="btnClearData" type="button" class="btn btn-danger">🗑️ Borrar Todos los Juegos</button>
     </div>
 </div>
 
@@ -567,14 +567,15 @@
 <div id="gamesGrid" class="grid"></div>
 
 <!-- VENTANA EMERGENTE (MODAL DE DETALLES) -->
-<div id="gameModal" class="modal-backdrop" onclick="closeModalOnBg(event)">
+<div id="gameModal" class="modal-backdrop">
     <div class="modal-content">
-        <button class="modal-close" onclick="closeModal()">✕</button>
+        <button id="btnCloseModal" type="button" class="modal-close">✕</button>
         <div id="modalBody"></div>
     </div>
 </div>
 
 <script>
+document.addEventListener('DOMContentLoaded', () => {
     let gamesLibrary = [];
     try {
         gamesLibrary = JSON.parse(localStorage.getItem('telegames_v3_data')) || [];
@@ -583,31 +584,53 @@
     }
     let currentPlatformFilter = 'ALL';
 
-    // Inicializar estado al cargar página
-    window.addEventListener('DOMContentLoaded', () => {
-        const savedTheme = localStorage.getItem('telegames_theme') || 'cyberpunk';
-        document.documentElement.setAttribute('data-theme', savedTheme);
-        document.getElementById('themeSelector').value = savedTheme;
+    // Elementos del DOM
+    const searchInput = document.getElementById('searchInput');
+    const themeSelector = document.getElementById('themeSelector');
+    const apiPanel = document.getElementById('apiPanel');
+    const importPanel = document.getElementById('importPanel');
+    const rawgKeyInput = document.getElementById('rawgKey');
+    const sgdbKeyInput = document.getElementById('sgdbKey');
+    const apiFeedback = document.getElementById('apiFeedback');
+    const platformSelect = document.getElementById('platformSelect');
+    const txtFileInput = document.getElementById('txtFile');
+    const platformTabs = document.getElementById('platformTabs');
+    const statusBar = document.getElementById('statusBar');
+    const gamesGrid = document.getElementById('gamesGrid');
+    const gameModal = document.getElementById('gameModal');
+    const modalBody = document.getElementById('modalBody');
 
-        const savedRawg = localStorage.getItem('telegames_rawg') || '';
-        const savedSgdb = localStorage.getItem('telegames_sgdb') || '';
-        document.getElementById('rawgKey').value = savedRawg;
-        document.getElementById('sgdbKey').value = savedSgdb;
+    // Restaurar tema y claves
+    const savedTheme = localStorage.getItem('telegames_theme') || 'cyberpunk';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    themeSelector.value = savedTheme;
 
-        // Si no hay claves guardadas, abrir panel API; si hay claves pero no juegos, abrir panel Importar
-        if (!savedRawg && !savedSgdb) {
-            togglePanel('apiPanel');
-        } else if (gamesLibrary.length === 0) {
-            togglePanel('importPanel');
-        }
+    const savedRawg = localStorage.getItem('telegames_rawg') || '';
+    const savedSgdb = localStorage.getItem('telegames_sgdb') || '';
+    rawgKeyInput.value = savedRawg;
+    sgdbKeyInput.value = savedSgdb;
 
-        updateUI();
-    });
+    if (!savedRawg && !savedSgdb) {
+        togglePanel('apiPanel');
+    } else if (gamesLibrary.length === 0) {
+        togglePanel('importPanel');
+    }
 
-    function changeTheme(theme) {
+    // Eventos de Cabecera y Paneles
+    themeSelector.addEventListener('change', (e) => {
+        const theme = e.target.value;
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('telegames_theme', theme);
-    }
+    });
+
+    searchInput.addEventListener('input', () => {
+        renderFilteredGames();
+    });
+
+    document.getElementById('btnToggleImport').addEventListener('click', () => togglePanel('importPanel'));
+    document.getElementById('btnToggleApi').addEventListener('click', () => togglePanel('apiPanel'));
+    document.getElementById('btnCloseApi').addEventListener('click', closeAllPanels);
+    document.getElementById('btnCloseImport').addEventListener('click', closeAllPanels);
 
     function togglePanel(panelId) {
         const target = document.getElementById(panelId);
@@ -619,56 +642,57 @@
     }
 
     function closeAllPanels() {
-        document.getElementById('apiPanel').classList.remove('active');
-        document.getElementById('importPanel').classList.remove('active');
+        apiPanel.classList.remove('active');
+        importPanel.classList.remove('active');
     }
 
-    function saveApiKeys() {
-        const rawgKey = document.getElementById('rawgKey').value.trim();
-        const sgdbKey = document.getElementById('sgdbKey').value.trim();
+    // Guardar Claves API
+    document.getElementById('btnSaveApi').addEventListener('click', () => {
+        const rKey = rawgKeyInput.value.trim();
+        const sKey = sgdbKeyInput.value.trim();
 
-        localStorage.setItem('telegames_rawg', rawgKey);
-        localStorage.setItem('telegames_sgdb', sgdbKey);
+        localStorage.setItem('telegames_rawg', rKey);
+        localStorage.setItem('telegames_sgdb', sKey);
 
-        const fb = document.getElementById('apiFeedback');
-        fb.innerText = '✅ ¡Claves API guardadas en tu navegador!';
+        apiFeedback.innerText = '✅ ¡Claves API guardadas correctamente!';
         setTimeout(() => {
-            fb.innerText = '';
+            apiFeedback.innerText = '';
             if (gamesLibrary.length === 0) {
                 togglePanel('importPanel');
             } else {
                 closeAllPanels();
             }
         }, 1200);
-    }
+    });
 
-    function clearLibraryData() {
-        if (confirm('¿Seguro que quieres borrar todos los juegos importados? (Tus claves API se mantendrán guardadas).')) {
+    // Borrar Juegos
+    document.getElementById('btnClearData').addEventListener('click', () => {
+        if (confirm('¿Seguro que quieres borrar todos los juegos importados? (Tus claves API seguirán guardadas).')) {
             localStorage.removeItem('telegames_v3_data');
             gamesLibrary = [];
             currentPlatformFilter = 'ALL';
             updateUI();
         }
-    }
+    });
 
-    async function importTxtFile() {
-        const fileInput = document.getElementById('txtFile');
-        const selectedPlatform = document.getElementById('platformSelect').value;
-        const rawgKey = localStorage.getItem('telegames_rawg') || document.getElementById('rawgKey').value.trim();
-        const sgdbKey = localStorage.getItem('telegames_sgdb') || document.getElementById('sgdbKey').value.trim();
+    // Importar TXT
+    document.getElementById('btnImportTxt').addEventListener('click', () => {
+        const selectedPlatform = platformSelect.value;
+        const rKey = localStorage.getItem('telegames_rawg') || rawgKeyInput.value.trim();
+        const sKey = localStorage.getItem('telegames_sgdb') || sgdbKeyInput.value.trim();
 
-        if (!fileInput.files || fileInput.files.length === 0) {
-            alert('Por favor, selecciona primero un archivo .txt en el paso 2.');
+        if (!txtFileInput.files || txtFileInput.files.length === 0) {
+            alert('Selecciona primero un archivo .txt en el paso 2.');
             return;
         }
 
-        const file = fileInput.files[0];
+        const file = txtFileInput.files[0];
         const reader = new FileReader();
 
         reader.onload = async function(e) {
             const text = e.target.result;
-            await parseAndFetchGames(text, selectedPlatform, rawgKey, sgdbKey);
-            fileInput.value = ''; // Limpiar input para permitir resubir otro archivo
+            await parseAndFetchGames(text, selectedPlatform, rKey, sKey);
+            txtFileInput.value = '';
         };
 
         reader.onerror = function() {
@@ -676,11 +700,10 @@
         };
 
         reader.readAsText(file, 'UTF-8');
-    }
+    });
 
     async function parseAndFetchGames(text, platform, rawgKey, sgdbKey) {
-        const lines = text.split(/?
-/);
+        const lines = text.split(/\r?\n/);
         const regex = /^\[(.*?)\]\s*\((https:\/\/t\.me\/.*?)\)/;
         const parsedGames = [];
 
@@ -703,7 +726,6 @@
         }
 
         closeAllPanels();
-        const statusBar = document.getElementById('statusBar');
 
         const existingMap = new Map(gamesLibrary.map(g => [`${g.platform}|${g.title}`, g]));
 
@@ -753,12 +775,11 @@
             developers: 'No especificado',
             publishers: 'No especificado',
             metacritic: null,
-            description: 'No hay sinopsis disponible. (Asegúrate de haber guardado tu API Key de RAWG para descargar descripciones y fotos).',
+            description: 'No hay sinopsis disponible. (Guarda tu API Key de RAWG para descargar descripciones y fotos).',
             screenshots: [],
             hasFullDetails: Boolean(rawgKey || sgdbKey)
         };
 
-        // 1. RAWG: Búsqueda + Detalle completo
         if (rawgKey) {
             try {
                 const searchRes = await fetch(`https://api.rawg.io/api/games?key=${rawgKey}&search=${encodeURIComponent(title)}&page_size=1`);
@@ -792,7 +813,6 @@
             } catch (e) { console.error('Error RAWG:', e); }
         }
 
-        // 2. SteamGridDB: Carátula vertical HD 600x900
         if (sgdbKey) {
             try {
                 const proxy = 'https://corsproxy.io/?';
@@ -826,9 +846,8 @@
     }
 
     function renderPlatformTabs() {
-        const tabsContainer = document.getElementById('platformTabs');
         if (gamesLibrary.length === 0) {
-            tabsContainer.innerHTML = '';
+            platformTabs.innerHTML = '';
             return;
         }
 
@@ -842,31 +861,33 @@
             currentPlatformFilter = 'ALL';
         }
 
-        let html = `
-            <button class="tab-btn ${currentPlatformFilter === 'ALL' ? 'active' : ''}" onclick="selectPlatform('ALL')">
-                🌐 Todas <span class="tab-count">${gamesLibrary.length}</span>
-            </button>
-        `;
+        platformTabs.innerHTML = '';
+
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = `tab-btn ${currentPlatformFilter === 'ALL' ? 'active' : ''}`;
+        allBtn.innerHTML = `🌐 Todas <span class="tab-count">${gamesLibrary.length}</span>`;
+        allBtn.addEventListener('click', () => {
+            currentPlatformFilter = 'ALL';
+            updateUI();
+        });
+        platformTabs.appendChild(allBtn);
 
         platforms.forEach(plat => {
-            html += `
-                <button class="tab-btn ${currentPlatformFilter === plat ? 'active' : ''}" onclick="selectPlatform('${plat}')">
-                    🕹️ ${plat} <span class="tab-count">${platformCounts[plat]}</span>
-                </button>
-            `;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `tab-btn ${currentPlatformFilter === plat ? 'active' : ''}`;
+            btn.innerHTML = `🕹️ ${plat} <span class="tab-count">${platformCounts[plat]}</span>`;
+            btn.addEventListener('click', () => {
+                currentPlatformFilter = plat;
+                updateUI();
+            });
+            platformTabs.appendChild(btn);
         });
-
-        tabsContainer.innerHTML = html;
-    }
-
-    function selectPlatform(platform) {
-        currentPlatformFilter = platform;
-        updateUI();
     }
 
     function renderFilteredGames() {
-        const grid = document.getElementById('gamesGrid');
-        const query = document.getElementById('searchInput').value.toLowerCase();
+        const query = searchInput.value.toLowerCase();
 
         const filtered = gamesLibrary.filter(g => {
             const matchesPlatform = (currentPlatformFilter === 'ALL' || g.platform === currentPlatformFilter);
@@ -874,8 +895,10 @@
             return matchesPlatform && matchesSearch;
         });
 
+        gamesGrid.innerHTML = '';
+
         if (filtered.length === 0) {
-            grid.innerHTML = `<div class="empty-state" style="grid-column: 1/-1;">
+            gamesGrid.innerHTML = `<div class="empty-state" style="grid-column: 1/-1;">
                 Tu bóveda está vacía.<br>
                 1️⃣ Pulsa <b>"🔑 Configurar APIs"</b> arriba para guardar tus claves de RAWG y SteamGridDB.<br>
                 2️⃣ Pulsa <b>"📂 Importar TXT"</b>, elige la consola y sube tu archivo.
@@ -883,33 +906,35 @@
             return;
         }
 
-        grid.innerHTML = filtered.map(game => {
+        filtered.forEach(game => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.title = 'Clic para abrir ficha completa';
+
             let mcBadge = '';
             if (game.metacritic) {
                 const colorClass = game.metacritic >= 75 ? 'mc-green' : (game.metacritic >= 50 ? 'mc-yellow' : 'mc-red');
                 mcBadge = `<div class="metacritic ${colorClass}" title="Metacritic">${game.metacritic}</div>`;
             }
 
-            return `
-                <div class="card" onclick="openGameModal('${game.id}')" title="Clic para abrir ficha completa">
-                    <div class="cover-container">
-                        <div class="platform-badge">${game.platform}</div>
-                        ${mcBadge}
-                        <img src="${game.cover}" alt="${game.title}" loading="lazy">
-                        <div class="card-overlay">
-                            <div class="game-title">${game.title}</div>
-                            <div class="game-meta">${[game.year, game.genres].filter(Boolean).join(' • ')}</div>
-                        </div>
+            card.innerHTML = `
+                <div class="cover-container">
+                    <div class="platform-badge">${game.platform}</div>
+                    ${mcBadge}
+                    <img src="${game.cover}" alt="${game.title}" loading="lazy">
+                    <div class="card-overlay">
+                        <div class="game-title">${game.title}</div>
+                        <div class="game-meta">${[game.year, game.genres].filter(Boolean).join(' • ')}</div>
                     </div>
                 </div>
             `;
-        }).join('');
+
+            card.addEventListener('click', () => openGameModal(game));
+            gamesGrid.appendChild(card);
+        });
     }
 
-    function openGameModal(gameId) {
-        const game = gamesLibrary.find(g => g.id === gameId);
-        if (!game) return;
-
+    function openGameModal(game) {
         const hltbUrl = `https://howlongtobeat.com/?q=${encodeURIComponent(game.title)}`;
         const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(game.title + ' ' + game.platform + ' gameplay')}`;
 
@@ -925,7 +950,6 @@
             `;
         }
 
-        const modalBody = document.getElementById('modalBody');
         modalBody.innerHTML = `
             <div class="modal-hero">
                 <img src="${game.cover}" alt="${game.title}" class="modal-cover">
@@ -964,24 +988,26 @@
             ${screenshotsHtml}
         `;
 
-        document.getElementById('gameModal').classList.add('open');
+        gameModal.classList.add('open');
         document.body.style.overflow = 'hidden';
     }
 
     function closeModal() {
-        document.getElementById('gameModal').classList.remove('open');
+        gameModal.classList.remove('open');
         document.body.style.overflow = '';
     }
 
-    function closeModalOnBg(event) {
-        if (event.target.id === 'gameModal') {
-            closeModal();
-        }
-    }
-
+    document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+    gameModal.addEventListener('click', (e) => {
+        if (e.target === gameModal) closeModal();
+    });
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeModal();
     });
+
+    // Renderizado inicial
+    updateUI();
+});
 </script>
 
 </body>
