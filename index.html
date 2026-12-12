@@ -6,7 +6,7 @@
     <title>TeleGames // Bóveda Gaming</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@500;700;900&family=Press+Start+2P&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cinzel:wght@600;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@500;700;800&family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Press+Start+2P&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@500;700&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
     <style>
         /* =========================================================
            MODOS DE DISEÑO GAMING (ESTRUCTURA + AMBIENTE + TIPOGRAFÍA)
@@ -122,174 +122,6 @@
             --hltb: #dc2626;
             --youtube: #ef4444;
         }
-
-        /* 5. MODO SYNTHWAVE OUTRUN (Atardecer 80s, rejilla violeta, rosa y cian) */
-        [data-theme="synthwave"] {
-            --font-display: 'Audiowide', sans-serif;
-            --font-body: 'Rajdhani', sans-serif;
-            --bg-main: #0d0221;
-            --bg-secondary: #1a0638;
-            --bg-card: #240a4a;
-            --bg-glass: rgba(26, 6, 56, 0.82);
-            --text-main: #fdf2ff;
-            --text-muted: #c4a5ff;
-            --accent: #ff3cac;
-            --accent-2: #22d3ee;
-            --accent-glow: rgba(255, 60, 172, 0.5);
-            --border-color: rgba(255, 60, 172, 0.4);
-            --card-radius: 12px;
-            --card-clip: none;
-            --btn-clip: none;
-            --bg-pattern:
-                linear-gradient(180deg, rgba(255, 60, 172, 0.16) 0%, rgba(120, 40, 200, 0.06) 35%, transparent 60%),
-                linear-gradient(rgba(139, 92, 246, 0.12) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(139, 92, 246, 0.12) 1px, transparent 1px);
-            --bg-size: 100% 100%, 48px 48px, 48px 48px;
-            --telegram: #229ED9;
-            --hltb: #ff3cac;
-            --youtube: #ff2e4d;
-            font-synthesis-weight: none;
-        }
-
-        /* 6. MODO MATRIX TERMINAL (Fósforo verde, tipografía monoespaciada, líneas de escaneo) */
-        [data-theme="matrix"] {
-            --font-display: 'Share Tech Mono', monospace;
-            --font-body: 'Share Tech Mono', monospace;
-            --bg-main: #010a04;
-            --bg-secondary: #03140a;
-            --bg-card: #05200f;
-            --bg-glass: rgba(2, 14, 7, 0.9);
-            --text-main: #c8ffd9;
-            --text-muted: #4fbf78;
-            --accent: #00ff6a;
-            --accent-2: #b6ff3b;
-            --accent-glow: rgba(0, 255, 106, 0.45);
-            --border-color: rgba(0, 255, 106, 0.38);
-            --card-radius: 0px;
-            --card-clip: none;
-            --btn-clip: none;
-            --bg-pattern:
-                radial-gradient(ellipse at 50% 0%, rgba(0, 255, 106, 0.10) 0%, transparent 60%),
-                repeating-linear-gradient(0deg, rgba(0, 255, 106, 0.045) 0px, rgba(0, 255, 106, 0.045) 1px, transparent 1px, transparent 3px);
-            --bg-size: 100% 100%, 100% 3px;
-            --telegram: #38bdf8;
-            --hltb: #ff3b5c;
-            --youtube: #ff3b3b;
-            font-synthesis-weight: none;
-        }
-
-        /* 7. MODO ESPORTS CRIMSON (Competitivo tipo shooter táctico: azul pizarra, rojo carmesí, esquina cortada) */
-        [data-theme="crimson"] {
-            --font-display: 'Chakra Petch', sans-serif;
-            --font-body: 'Rajdhani', sans-serif;
-            --bg-main: #0b121a;
-            --bg-secondary: #101a25;
-            --bg-card: #17232f;
-            --bg-glass: rgba(15, 25, 35, 0.88);
-            --text-main: #ece8e1;
-            --text-muted: #8c9aa6;
-            --accent: #ff4655;
-            --accent-2: #ffb4ba;
-            --accent-glow: rgba(255, 70, 85, 0.45);
-            --border-color: rgba(236, 232, 225, 0.2);
-            --card-radius: 0px;
-            --card-clip: polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%);
-            --btn-clip: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
-            --bg-pattern:
-                linear-gradient(135deg, rgba(255, 70, 85, 0.10) 0%, transparent 32%),
-                repeating-linear-gradient(90deg, rgba(236, 232, 225, 0.018) 0px, rgba(236, 232, 225, 0.018) 1px, transparent 1px, transparent 90px);
-            --bg-size: 100% 100%, auto;
-            --telegram: #229ED9;
-            --hltb: #ff4655;
-            --youtube: #ff3030;
-        }
-
-        /* 8. MODO AURORA GLASS (Cristal esmerilado, aurora boreal en degradado, esquinas muy suaves) */
-        [data-theme="aurora"] {
-            --font-display: 'Sora', sans-serif;
-            --font-body: 'Rajdhani', sans-serif;
-            --bg-main: #070714;
-            --bg-secondary: #0e0e24;
-            --bg-card: #15152f;
-            --bg-glass: rgba(14, 14, 36, 0.62);
-            --text-main: #f5f3ff;
-            --text-muted: #a9a7cf;
-            --accent: #5eead4;
-            --accent-2: #c084fc;
-            --accent-glow: rgba(94, 234, 212, 0.4);
-            --border-color: rgba(255, 255, 255, 0.14);
-            --card-radius: 22px;
-            --card-clip: none;
-            --btn-clip: none;
-            --bg-pattern:
-                radial-gradient(60% 50% at 8% 0%, rgba(94, 234, 212, 0.22) 0%, transparent 70%),
-                radial-gradient(50% 45% at 92% 8%, rgba(192, 132, 252, 0.24) 0%, transparent 70%),
-                radial-gradient(60% 50% at 50% 100%, rgba(244, 114, 182, 0.16) 0%, transparent 70%);
-            --bg-size: 100% 100%, 100% 100%, 100% 100%;
-            --telegram: #229ED9;
-            --hltb: #f43f5e;
-            --youtube: #ff2d2d;
-        }
-
-        /* ---- Detalles extra por tema (van antes de las reglas base para no pisar :hover) ---- */
-        [data-theme="synthwave"] body,
-        [data-theme="aurora"] body { background-attachment: fixed; }
-
-        [data-theme="synthwave"] .logo span.neon {
-            background: linear-gradient(90deg, #ff3cac, #a855f7 55%, #22d3ee);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            text-shadow: none;
-            filter: drop-shadow(0 0 10px rgba(255, 60, 172, 0.55));
-        }
-        [data-theme="synthwave"] .card {
-            border: 1px solid rgba(255, 60, 172, 0.35);
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 22px rgba(168, 85, 247, 0.16);
-        }
-        [data-theme="synthwave"] .btn:not(.btn-outline):not(.btn-refresh) {
-            background: linear-gradient(90deg, #ff3cac, #a855f7);
-            border-color: transparent;
-            color: #fff;
-        }
-
-        @keyframes blinkCursor { 50% { opacity: 0; } }
-        [data-theme="matrix"] body { text-shadow: 0 0 6px rgba(0, 255, 106, 0.22); }
-        [data-theme="matrix"] .logo::after {
-            content: '_';
-            color: var(--accent);
-            margin-left: -4px;
-            animation: blinkCursor 1s steps(1) infinite;
-        }
-        [data-theme="matrix"] .card {
-            border: 1px solid var(--border-color);
-            box-shadow: 0 0 0 1px rgba(0, 255, 106, 0.06), 0 10px 25px rgba(0, 0, 0, 0.7);
-        }
-        [data-theme="matrix"] .game-title { font-size: 0.9rem; letter-spacing: 0.5px; }
-
-        [data-theme="crimson"] .logo { letter-spacing: 3px; font-weight: 700; }
-        [data-theme="crimson"] .logo span.neon { text-shadow: none; }
-        [data-theme="crimson"] header { border-bottom: 3px solid var(--accent); }
-        [data-theme="crimson"] .card { border: 1px solid var(--border-color); }
-
-        [data-theme="aurora"] .logo span.neon {
-            background: linear-gradient(90deg, #5eead4, #c084fc 60%, #f472b6);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            text-shadow: none;
-        }
-        [data-theme="aurora"] .btn:not(.btn-outline):not(.btn-refresh),
-        [data-theme="aurora"] .tab-btn.active {
-            background: linear-gradient(135deg, #5eead4, #c084fc);
-            border-color: transparent;
-        }
-        [data-theme="aurora"] header { border-bottom: 1px solid var(--border-color); }
-        [data-theme="aurora"] .card {
-            border: 1px solid var(--border-color);
-            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
-        }
-        [data-theme="aurora"] .game-title { font-weight: 700; font-size: 0.88rem; }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
         
@@ -910,6 +742,595 @@
             0%, 100% { opacity: 1; transform: scale(1); }
             50% { opacity: 0.5; transform: scale(0.85); }
         }
+
+        /* =========================================================================
+           REDISEÑOS COMPLETOS (4 interfaces distintas, no solo colores)
+           Cada una cambia estructura, maquetación, tipografía y componentes.
+           Elementos auxiliares (.x-*, .marquee, #dock, .brand-sub) están ocultos
+           por defecto y solo los activa el tema que los necesita.
+           ========================================================================= */
+        .x-head, .x-body, .brand-sub, .marquee, #dock { display: none; }
+
+        @keyframes panelPop {
+            from { opacity: 0; transform: translate(-50%, -48%) scale(0.97); }
+            to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        @keyframes marq { to { transform: translateX(-50%); } }
+        @keyframes foilSweep {
+            0%, 55% { transform: translateX(-110%); }
+            100%    { transform: translateX(110%); }
+        }
+        @keyframes foilShift {
+            0%, 100% { background-position: 0% 50%; }
+            50%      { background-position: 100% 50%; }
+        }
+
+        /* =========================================================================
+           5. NEO-BRUTAL POP  ·  claro, plano, bordes gruesos, pegatinas y sombras duras
+           ========================================================================= */
+        [data-theme="brutal"] {
+            --font-display: 'Archivo Black', 'Arial Black', Impact, sans-serif;
+            --font-body: 'Space Grotesk', system-ui, sans-serif;
+            --bg-main: #fff4d6;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --bg-glass: #ffd23f;
+            --text-main: #111111;
+            --text-muted: #3d3d3d;
+            --accent: #ff5c8a;
+            --accent-2: #2f6bff;
+            --accent-glow: rgba(0, 0, 0, 0);
+            --border-color: #111111;
+            --card-radius: 14px;
+            --card-clip: none;
+            --btn-clip: none;
+            --bg-pattern: radial-gradient(rgba(17, 17, 17, 0.16) 1.4px, transparent 1.7px);
+            --bg-size: 22px 22px;
+            --telegram: #4cc3ff;
+            --hltb: #ffd23f;
+            --youtube: #ff6b6b;
+            font-synthesis: none;
+        }
+        [data-theme="brutal"] header {
+            position: static; background: #ffd23f; backdrop-filter: none; -webkit-backdrop-filter: none;
+            border-bottom: 5px solid #111; box-shadow: none; padding: 30px 5% 28px;
+            gap: 22px 30px; align-items: flex-end;
+        }
+        [data-theme="brutal"] .brand-box { flex-direction: column; align-items: flex-start; gap: 12px; }
+        [data-theme="brutal"] .hud-status-dot { display: none; }
+        [data-theme="brutal"] .logo {
+            font-size: clamp(2.6rem, 7vw, 5rem); line-height: 0.95; letter-spacing: -0.03em;
+            font-weight: 400; color: #111; gap: 0;
+        }
+        [data-theme="brutal"] .logo span.neon {
+            background: #ff5c8a; color: #111; text-shadow: none; padding: 0 0.16em; margin-left: 0.14em;
+            border: 4px solid #111; border-radius: 10px; box-shadow: 6px 6px 0 #111;
+            transform: rotate(-3deg); display: inline-block;
+        }
+        [data-theme="brutal"] .brand-sub {
+            display: block; background: #111; color: #ffd23f; font-weight: 700; font-size: 0.95rem;
+            padding: 4px 12px; border-radius: 6px; letter-spacing: 0.02em;
+        }
+        [data-theme="brutal"] .marquee {
+            display: block; background: #111; color: #ffd23f; overflow: hidden; white-space: nowrap;
+            font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.08em; padding: 11px 0;
+            border-bottom: 5px solid #111;
+        }
+        [data-theme="brutal"] .marquee-track { display: inline-block; animation: marq 32s linear infinite; }
+        [data-theme="brutal"] .marquee-track span { display: inline-block; padding-right: 0; }
+        @media (prefers-reduced-motion: reduce) { [data-theme="brutal"] .marquee-track { animation: none; } }
+
+        [data-theme="brutal"] input[type="text"],
+        [data-theme="brutal"] input[type="password"],
+        [data-theme="brutal"] select {
+            background: #fff; color: #111; border: 3px solid #111; border-radius: 12px;
+            box-shadow: 4px 4px 0 #111; font-weight: 700; padding: 11px 14px;
+        }
+        [data-theme="brutal"] input:focus, [data-theme="brutal"] select:focus {
+            border-color: #111; background: #fff8cf; outline: 3px solid #2f6bff; outline-offset: 2px; box-shadow: 4px 4px 0 #111;
+        }
+        [data-theme="brutal"] .btn {
+            background: #ff5c8a; color: #111; border: 3px solid #111; border-radius: 12px;
+            box-shadow: 4px 4px 0 #111; font-size: 0.8rem; letter-spacing: 0.02em; padding: 11px 16px;
+        }
+        [data-theme="brutal"] .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #111; filter: none; }
+        [data-theme="brutal"] .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #111; }
+        [data-theme="brutal"] .btn-outline { background: #fff; color: #111; border-color: #111; box-shadow: 4px 4px 0 #111; }
+        [data-theme="brutal"] .btn-outline:hover { background: #d9f7e8; color: #111; box-shadow: 6px 6px 0 #111; }
+        [data-theme="brutal"] .btn-refresh { background: #fff; color: #111; border-color: #111; box-shadow: 4px 4px 0 #111; }
+        [data-theme="brutal"] .btn-refresh:hover { background: #dbe7ff; color: #111; border-color: #111; box-shadow: 6px 6px 0 #111; }
+        [data-theme="brutal"] .btn-danger { background: #ff6b6b; color: #111; border-color: #111; box-shadow: 4px 4px 0 #111; }
+
+        [data-theme="brutal"] .platform-tabs { flex-wrap: wrap; overflow: visible; padding: 32px 5% 8px; gap: 16px; }
+        [data-theme="brutal"] .tab-btn {
+            background: #fff; color: #111; border: 3px solid #111; border-radius: 999px;
+            box-shadow: 4px 4px 0 #111; font-size: 0.78rem; letter-spacing: 0.02em; padding: 9px 16px;
+        }
+        [data-theme="brutal"] .tab-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #111; border-color: #111; color: #111; }
+        [data-theme="brutal"] .tab-btn.active, [data-theme="brutal"] .tab-btn.active:hover {
+            background: #2f6bff; color: #fff; border-color: #111; transform: translate(2px, 2px); box-shadow: 2px 2px 0 #111;
+        }
+        [data-theme="brutal"] .tab-count { background: #111; color: #ffd23f; }
+        [data-theme="brutal"] #statusBar { color: #111; text-shadow: none; }
+
+        [data-theme="brutal"] .grid { grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 44px 34px; padding: 30px 5% 50px; }
+        [data-theme="brutal"] .card {
+            background: #fff; border: 4px solid #111; border-radius: 16px; box-shadow: 8px 8px 0 #111;
+            transform: rotate(var(--rot, 0deg)); overflow: hidden;
+        }
+        [data-theme="brutal"] .card:nth-child(4n+1) { --rot: -1.4deg; }
+        [data-theme="brutal"] .card:nth-child(4n+2) { --rot: 1deg; }
+        [data-theme="brutal"] .card:nth-child(4n+3) { --rot: -0.6deg; }
+        [data-theme="brutal"] .card:nth-child(4n+4) { --rot: 1.6deg; }
+        [data-theme="brutal"] .card:hover {
+            transform: rotate(0deg) translate(-5px, -7px); box-shadow: 13px 13px 0 #111; border-color: #111;
+        }
+        [data-theme="brutal"] .card::before, [data-theme="brutal"] .cover-container::after,
+        [data-theme="brutal"] .card-overlay { display: none; }
+        [data-theme="brutal"] .cover-container { aspect-ratio: 3 / 4; border-bottom: 4px solid #111; background: #ffd23f; }
+        [data-theme="brutal"] .platform-badge {
+            background: #ffd23f; color: #111; border: 3px solid #111; border-radius: 8px; font-size: 0.7rem;
+            padding: 3px 9px; transform: rotate(-4deg); backdrop-filter: none; box-shadow: 3px 3px 0 #111;
+        }
+        [data-theme="brutal"] .metacritic {
+            width: 46px; height: 46px; display: grid; place-items: center; padding: 0; border-radius: 50%;
+            border: 3px solid #111; color: #111; font-size: 0.95rem; box-shadow: 3px 3px 0 #111; transform: rotate(6deg);
+        }
+        [data-theme="brutal"] .mc-green { background: #7cffb2; color: #111; }
+        [data-theme="brutal"] .mc-yellow { background: #ffd23f; color: #111; }
+        [data-theme="brutal"] .mc-red { background: #ff6b6b; color: #111; }
+        [data-theme="brutal"] .x-body { display: block; padding: 13px 14px 15px; background: #fff; }
+        [data-theme="brutal"] .card:nth-child(4n+1) .x-body { background: #ffe3ec; }
+        [data-theme="brutal"] .card:nth-child(4n+2) .x-body { background: #d9f7e8; }
+        [data-theme="brutal"] .card:nth-child(4n+3) .x-body { background: #fff3b0; }
+        [data-theme="brutal"] .card:nth-child(4n+4) .x-body { background: #dbe7ff; }
+        [data-theme="brutal"] .x-body .x-title {
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+            font-family: var(--font-display); font-size: 1.05rem; line-height: 1.15; text-transform: uppercase; color: #111;
+            overflow-wrap: anywhere;
+        }
+        [data-theme="brutal"] .x-sub { display: block; margin-top: 6px; font-weight: 700; font-size: 0.85rem; color: #111; opacity: 0.7; }
+        [data-theme="brutal"] .x-dev, [data-theme="brutal"] .x-row { display: none; }
+
+        [data-theme="brutal"] .drawer-panel { background: #fff; border: 4px solid #111; border-radius: 16px; box-shadow: 8px 8px 0 #111; color: #111; }
+        [data-theme="brutal"] .panel-header { border-bottom: 3px solid #111; }
+        [data-theme="brutal"] .panel-header h3 { color: #111; letter-spacing: 0.02em; }
+        [data-theme="brutal"] .panel-close, [data-theme="brutal"] .panel-close:hover { color: #111; }
+        [data-theme="brutal"] .form-item label { color: #111; }
+        [data-theme="brutal"] #apiFeedback { color: #111 !important; }
+        [data-theme="brutal"] .empty-state { background: #fff; color: #111; border: 3px dashed #111; border-radius: 16px; }
+
+        [data-theme="brutal"] .modal-backdrop { background: rgba(255, 210, 63, 0.93); backdrop-filter: none; }
+        [data-theme="brutal"] .modal-content { background: #fff; border: 5px solid #111; border-radius: 18px; box-shadow: 12px 12px 0 #111; }
+        [data-theme="brutal"] .modal-close { background: #ff5c8a; color: #111; border: 3px solid #111; box-shadow: 3px 3px 0 #111; }
+        [data-theme="brutal"] .modal-close:hover { background: #111; color: #ffd23f; }
+        [data-theme="brutal"] .modal-hero { background: none; }
+        [data-theme="brutal"] .modal-cover { border: 4px solid #111; border-radius: 12px; box-shadow: 8px 8px 0 #ff5c8a; }
+        [data-theme="brutal"] .modal-info h2 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.05; text-transform: uppercase; font-weight: 400; color: #111; }
+        [data-theme="brutal"] .tag { background: #ffd23f; color: #111; border: 3px solid #111; border-radius: 999px; box-shadow: 2px 2px 0 #111; }
+        [data-theme="brutal"] .tag:nth-child(2) { background: #d9f7e8; }
+        [data-theme="brutal"] .tag:nth-child(3) { background: #dbe7ff; }
+        [data-theme="brutal"] .modal-specs { background: #fff3b0; border: 3px solid #111; border-radius: 12px; }
+        [data-theme="brutal"] .spec-label { color: #111; opacity: 0.65; }
+        [data-theme="brutal"] .spec-val { color: #111; }
+        [data-theme="brutal"] .modal-desc { color: #222; }
+        [data-theme="brutal"] .m-btn { border: 3px solid #111; border-radius: 12px; color: #111; box-shadow: 4px 4px 0 #111; font-size: 0.8rem; }
+        [data-theme="brutal"] .m-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #111; filter: none; }
+        [data-theme="brutal"] .modal-gallery-section h4 { color: #111; border-top: 3px solid #111; }
+        [data-theme="brutal"] .screenshots-grid img { border: 3px solid #111; border-radius: 10px; }
+        [data-theme="brutal"] .screenshots-grid img:hover { border-color: #111; box-shadow: 4px 4px 0 #111; }
+
+        /* =========================================================================
+           6. LAUNCHER PRO  ·  app de escritorio: barra lateral fija + biblioteca limpia
+           ========================================================================= */
+        [data-theme="launcher"] {
+            --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+            --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+            --bg-main: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-card: #161b22;
+            --bg-glass: #0a0d12;
+            --text-main: #e6edf6;
+            --text-muted: #8b97a9;
+            --accent: #5b8cff;
+            --accent-2: #22d3ee;
+            --accent-glow: rgba(91, 140, 255, 0.35);
+            --border-color: rgba(255, 255, 255, 0.09);
+            --card-radius: 12px;
+            --card-clip: none;
+            --btn-clip: none;
+            --bg-pattern: radial-gradient(900px 480px at 75% -10%, rgba(91, 140, 255, 0.13), transparent 62%);
+            --bg-size: 100% 100%;
+            --telegram: #2aa6e8;
+            --hltb: #8b5cf6;
+            --youtube: #ef4444;
+        }
+        [data-theme="launcher"] body { padding-left: 268px; padding-bottom: 40px; }
+        [data-theme="launcher"] header {
+            position: fixed; top: 0; left: 0; bottom: 0; width: 268px; flex-direction: column; flex-wrap: nowrap;
+            align-items: stretch; justify-content: flex-start; gap: 10px; padding: 22px 14px 16px;
+            background: #0a0d12; border-bottom: none; border-right: 1px solid rgba(255, 255, 255, 0.07);
+            box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; overflow-y: auto;
+        }
+        [data-theme="launcher"] .brand-box { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; padding: 0 6px 12px; }
+        [data-theme="launcher"] .hud-status-dot {
+            grid-row: 1 / 3; width: 40px; height: 40px; border-radius: 12px; animation: none; display: grid; place-items: center;
+            background: linear-gradient(135deg, #5b8cff, #22d3ee); box-shadow: 0 8px 20px rgba(91, 140, 255, 0.35);
+        }
+        [data-theme="launcher"] .hud-status-dot::after { content: "▶"; color: #06101f; font-size: 0.8rem; margin-left: 2px; }
+        [data-theme="launcher"] .logo { font-size: 1.1rem; font-weight: 800; letter-spacing: 0.06em; }
+        [data-theme="launcher"] .logo span.neon { text-shadow: none; }
+        [data-theme="launcher"] .brand-sub { display: block; font-size: 0.74rem; font-weight: 600; color: var(--text-muted); }
+        [data-theme="launcher"] .controls { display: contents; }
+        [data-theme="launcher"] #searchInput { order: 1; width: 100%; background: #10151c; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 11px 14px; font-weight: 500; }
+        [data-theme="launcher"] #platformTabs {
+            order: 2; display: flex; flex-direction: column; gap: 2px; padding: 0; margin-top: 6px;
+            overflow-y: auto; overflow-x: hidden; flex: 0 1 auto; min-height: 0;
+        }
+        [data-theme="launcher"] #platformTabs::before {
+            content: "Biblioteca"; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+            color: var(--text-muted); padding: 10px 12px 6px; font-weight: 700;
+        }
+        [data-theme="launcher"] .tab-btn {
+            width: 100%; background: transparent; border: none; border-radius: 10px; padding: 10px 12px; font-size: 0.9rem;
+            font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--text-muted); box-shadow: none; flex: none;
+        }
+        [data-theme="launcher"] .tab-btn:hover { background: rgba(255, 255, 255, 0.05); color: var(--text-main); transform: none; border: none; }
+        [data-theme="launcher"] .tab-btn.active { background: rgba(91, 140, 255, 0.16); color: #fff; box-shadow: inset 3px 0 0 var(--accent); }
+        [data-theme="launcher"] .tab-btn.active:hover { background: rgba(91, 140, 255, 0.22); }
+        [data-theme="launcher"] .tab-count { margin-left: auto; background: rgba(255, 255, 255, 0.07); color: var(--text-muted); font-size: 0.72rem; }
+        [data-theme="launcher"] #themeSelector { order: 10; margin-top: auto; width: 100%; background: #10151c; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 10px 12px; font-size: 0.85rem; }
+        [data-theme="launcher"] #btnReloadApp { order: 11; }
+        [data-theme="launcher"] #btnToggleImport { order: 12; }
+        [data-theme="launcher"] #btnToggleApi { order: 13; }
+        [data-theme="launcher"] header .btn {
+            width: 100%; justify-content: flex-start; background: transparent; color: var(--text-muted);
+            border: 1px solid transparent; box-shadow: none; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+            text-transform: none; letter-spacing: 0; padding: 10px 12px;
+        }
+        [data-theme="launcher"] header .btn:hover { background: rgba(255, 255, 255, 0.06); color: var(--text-main); transform: none; filter: none; box-shadow: none; }
+        [data-theme="launcher"] #btnToggleImport { background: var(--accent); color: #05101f; justify-content: center; font-weight: 700; }
+        [data-theme="launcher"] #btnToggleImport:hover { background: var(--accent); color: #05101f; filter: brightness(1.1); }
+
+        [data-theme="launcher"] #statusBar {
+            position: fixed; right: 24px; bottom: 24px; z-index: 400; background: #161b22; border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px; padding: 12px 16px; font-size: 0.85rem; font-weight: 600; color: var(--text-main);
+            text-shadow: none; letter-spacing: 0; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); max-width: min(520px, calc(100vw - 300px)); text-align: left;
+        }
+        [data-theme="launcher"] #statusBar:empty { display: none; }
+
+        [data-theme="launcher"] .grid { grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 28px 20px; padding: 34px 36px 40px; }
+        [data-theme="launcher"] .grid::before {
+            content: "Tu biblioteca"; grid-column: 1 / -1; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 2px;
+        }
+        [data-theme="launcher"] .card { background: transparent; border: none; border-radius: 12px; box-shadow: none; overflow: visible; }
+        [data-theme="launcher"] .card::before, [data-theme="launcher"] .card-overlay { display: none; }
+        [data-theme="launcher"] .card:hover { transform: translateY(-4px); box-shadow: none; border: none; }
+        [data-theme="launcher"] .cover-container {
+            border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); outline: 2px solid transparent; outline-offset: 2px;
+            transition: outline-color 0.2s, box-shadow 0.25s;
+        }
+        [data-theme="launcher"] .card:hover .cover-container { outline-color: var(--accent); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6); }
+        [data-theme="launcher"] .cover-container::after {
+            content: "▶"; top: 50%; left: 50%; width: 54px; height: 54px; border-radius: 50%; background: var(--accent); color: #06101f;
+            display: grid; place-items: center; font-size: 1.05rem; padding-left: 3px; transform: translate(-50%, -50%) scale(0.6); opacity: 0;
+            transition: transform 0.25s, opacity 0.25s; box-shadow: 0 8px 24px rgba(91, 140, 255, 0.5);
+        }
+        [data-theme="launcher"] .card:hover .cover-container::after { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        [data-theme="launcher"] .platform-badge {
+            top: 8px; left: 8px; font-size: 0.62rem; padding: 3px 8px; border-radius: 999px; background: rgba(10, 13, 18, 0.72);
+            border: none; color: #fff; backdrop-filter: blur(8px);
+        }
+        [data-theme="launcher"] .metacritic { top: 8px; right: 8px; border-radius: 8px; font-size: 0.75rem; box-shadow: none; background: rgba(10, 13, 18, 0.78); border: none; }
+        [data-theme="launcher"] .x-body { display: block; padding: 11px 2px 0; }
+        [data-theme="launcher"] .x-body .x-title { display: block; font-size: 0.92rem; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        [data-theme="launcher"] .x-sub { display: block; font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        [data-theme="launcher"] .x-dev, [data-theme="launcher"] .x-row { display: none; }
+
+        [data-theme="launcher"] .drawer-panel.active {
+            display: block; position: fixed; z-index: 500; top: 50%; left: calc(50% + 134px); margin: 0; width: min(720px, calc(100vw - 320px));
+            max-height: 88vh; overflow: auto; background: #161b22; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 18px;
+            box-shadow: 0 0 0 100vmax rgba(5, 8, 12, 0.72), 0 30px 80px rgba(0, 0, 0, 0.6); animation: panelPop 0.25s ease; transform: translate(-50%, -50%);
+        }
+        [data-theme="launcher"] .modal-backdrop { background: rgba(6, 9, 13, 0.82); backdrop-filter: blur(14px); }
+        [data-theme="launcher"] .modal-content { background: #161b22; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7); }
+        [data-theme="launcher"] .modal-close { background: rgba(255, 255, 255, 0.08); color: #fff; border: none; }
+        [data-theme="launcher"] .modal-hero { background: radial-gradient(600px 260px at 20% 0%, rgba(91, 140, 255, 0.18), transparent 70%); }
+        [data-theme="launcher"] .modal-cover { border: none; border-radius: 14px; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6); }
+        [data-theme="launcher"] .modal-info h2 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; }
+        [data-theme="launcher"] .tag { border: none; background: rgba(255, 255, 255, 0.07); color: var(--text-main); border-radius: 999px; }
+        [data-theme="launcher"] .modal-specs { background: rgba(255, 255, 255, 0.04); border-left: none; border-radius: 12px; }
+        [data-theme="launcher"] .m-btn { border-radius: 12px; text-transform: none; letter-spacing: 0; font-size: 0.88rem; }
+        [data-theme="launcher"] .screenshots-grid img { border: none; border-radius: 12px; }
+        @media (max-width: 860px) {
+            [data-theme="launcher"] body { padding-left: 0; }
+            [data-theme="launcher"] header { position: static; width: auto; flex-direction: row; flex-wrap: wrap; border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.07); overflow: visible; }
+            [data-theme="launcher"] .brand-box { width: 100%; }
+            [data-theme="launcher"] #platformTabs { flex-direction: row; overflow-x: auto; width: 100%; }
+            [data-theme="launcher"] #platformTabs::before { display: none; }
+            [data-theme="launcher"] .tab-btn { width: auto; white-space: nowrap; }
+            [data-theme="launcher"] #themeSelector { margin-top: 0; width: auto; }
+            [data-theme="launcher"] header .btn { width: auto; }
+            [data-theme="launcher"] .grid { padding: 24px 16px 40px; }
+            [data-theme="launcher"] .drawer-panel.active { left: 50%; width: calc(100vw - 24px); }
+            [data-theme="launcher"] #statusBar { max-width: calc(100vw - 48px); }
+        }
+
+        /* =========================================================================
+           7. GRIMORIO TCG  ·  cartas coleccionables con marco, rareza y foil holográfico
+           ========================================================================= */
+        [data-theme="tcg"] {
+            --font-display: 'Cinzel', 'Trajan Pro', Georgia, serif;
+            --font-body: 'Cormorant Garamond', Georgia, serif;
+            --bg-main: #0d0912;
+            --bg-secondary: #1a1223;
+            --bg-card: #1a1223;
+            --bg-glass: rgba(18, 11, 26, 0.9);
+            --text-main: #f4e9d0;
+            --text-muted: #bfae8c;
+            --accent: #e8b948;
+            --accent-2: #b98cff;
+            --accent-glow: rgba(232, 185, 72, 0.35);
+            --border-color: rgba(232, 185, 72, 0.5);
+            --card-radius: 14px;
+            --card-clip: none;
+            --btn-clip: none;
+            --bg-pattern:
+                radial-gradient(1100px 520px at 50% -8%, rgba(126, 63, 171, 0.38), transparent 62%),
+                radial-gradient(800px 480px at 100% 100%, rgba(170, 45, 70, 0.22), transparent 62%),
+                radial-gradient(rgba(232, 185, 72, 0.22) 1px, transparent 1.6px);
+            --bg-size: 100% 100%, 100% 100%, 84px 84px;
+            --telegram: #2f9fd8;
+            --hltb: #9a3b5e;
+            --youtube: #b3262e;
+        }
+        [data-theme="tcg"] body { font-size: 18px; background-attachment: fixed; }
+        [data-theme="tcg"] header {
+            position: static; flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 20px; padding: 40px 5% 14px;
+            background: transparent; border: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+        }
+        [data-theme="tcg"] header::after { content: ""; order: 5; width: min(640px, 86%); height: 1px; margin-top: 6px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+        [data-theme="tcg"] .brand-box { flex-direction: column; align-items: center; gap: 6px; }
+        [data-theme="tcg"] .hud-status-dot { display: none; }
+        [data-theme="tcg"] .logo {
+            font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: 0.3em; font-weight: 800; gap: 0; padding-left: 0.3em;
+            background: linear-gradient(180deg, #fff3c4 0%, #e8b948 45%, #9a6a14 100%); -webkit-background-clip: text; background-clip: text;
+            color: transparent; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.6));
+        }
+        [data-theme="tcg"] .logo span.neon { color: transparent; text-shadow: none; }
+        [data-theme="tcg"] .brand-sub { display: block; font-style: italic; font-size: 1.2rem; color: var(--text-muted); letter-spacing: 0.06em; }
+        [data-theme="tcg"] .controls { justify-content: center; }
+        [data-theme="tcg"] input[type="text"], [data-theme="tcg"] input[type="password"], [data-theme="tcg"] select {
+            background: rgba(10, 6, 16, 0.72); border: 1px solid rgba(232, 185, 72, 0.5); color: var(--text-main);
+            font-size: 1.08rem; font-weight: 600; border-radius: 8px; padding: 8px 14px;
+        }
+        [data-theme="tcg"] .btn {
+            background: linear-gradient(180deg, #f5d77d, #c8952b); color: #2a1b05; border: 1px solid #8a6414; border-radius: 8px;
+            font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 14px rgba(0, 0, 0, 0.5);
+        }
+        [data-theme="tcg"] .btn:hover { transform: translateY(-1px); filter: brightness(1.1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 6px 20px rgba(232, 185, 72, 0.3); }
+        [data-theme="tcg"] .btn-outline { background: rgba(10, 6, 16, 0.6); color: var(--accent); border: 1px solid var(--accent); box-shadow: none; }
+        [data-theme="tcg"] .btn-outline:hover { background: var(--accent); color: #2a1b05; box-shadow: none; }
+        [data-theme="tcg"] .btn-refresh { background: rgba(10, 6, 16, 0.6); color: var(--text-main); border: 1px solid rgba(232, 185, 72, 0.4); box-shadow: none; }
+        [data-theme="tcg"] .btn-refresh:hover { background: rgba(232, 185, 72, 0.15); color: var(--accent); box-shadow: none; }
+        [data-theme="tcg"] .btn-danger { background: linear-gradient(180deg, #d9534f, #8e1f1f); color: #fff; border-color: #5a1010; }
+
+        [data-theme="tcg"] .platform-tabs { justify-content: center; flex-wrap: wrap; overflow: visible; padding: 24px 5% 6px; gap: 10px; }
+        [data-theme="tcg"] .tab-btn {
+            background: rgba(10, 6, 16, 0.6); border: 1px solid rgba(232, 185, 72, 0.4); color: var(--text-muted);
+            border-radius: 999px; font-size: 0.72rem; letter-spacing: 0.14em; padding: 9px 18px;
+        }
+        [data-theme="tcg"] .tab-btn:hover { border-color: var(--accent); color: var(--accent); transform: none; }
+        [data-theme="tcg"] .tab-btn.active {
+            background: linear-gradient(180deg, #f5d77d, #c8952b); color: #2a1b05; border-color: #8a6414; box-shadow: 0 0 22px rgba(232, 185, 72, 0.35);
+        }
+        [data-theme="tcg"] .tab-count { background: rgba(0, 0, 0, 0.25); font-family: var(--font-body); font-weight: 700; font-size: 0.9rem; }
+        [data-theme="tcg"] #statusBar { font-family: var(--font-body); font-style: italic; font-size: 1.1rem; letter-spacing: 0.04em; text-shadow: none; }
+
+        [data-theme="tcg"] .grid { grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 36px 28px; padding: 34px 5% 64px; justify-items: center; }
+        [data-theme="tcg"] .card {
+            width: 100%; max-width: 290px; aspect-ratio: 5 / 8; display: flex; flex-direction: column; gap: 6px; padding: 9px;
+            border: none; border-radius: 16px; overflow: hidden;
+            background: var(--frame, linear-gradient(145deg, #a38b58, #4a3b1f));
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+        }
+        [data-theme="tcg"] .rar-common { --frame: linear-gradient(145deg, #b59a62, #4a3b1f 55%, #8d7442); --glow: rgba(200, 160, 90, 0.35); }
+        [data-theme="tcg"] .rar-rare { --frame: linear-gradient(145deg, #dbe6f4, #6c829e 45%, #c5d3e6); --glow: rgba(140, 180, 230, 0.45); }
+        [data-theme="tcg"] .rar-epic { --frame: linear-gradient(145deg, #dcb4ff, #6a35b5 45%, #c58cff); --glow: rgba(170, 110, 255, 0.5); }
+        [data-theme="tcg"] .rar-legend {
+            --frame: linear-gradient(135deg, #fff0b0, #e8b948 22%, #b57a14 45%, #ffe28a 70%, #c88a1d);
+            --glow: rgba(255, 210, 90, 0.6); background-size: 220% 220%; animation: foilShift 7s ease-in-out infinite;
+        }
+        [data-theme="tcg"] .card:hover {
+            transform: translateY(-12px) rotate(-1.2deg) scale(1.03); border-color: transparent;
+            box-shadow: 0 28px 50px rgba(0, 0, 0, 0.75), 0 0 36px var(--glow, rgba(232, 185, 72, 0.4));
+        }
+        [data-theme="tcg"] .card::before, [data-theme="tcg"] .card-overlay, [data-theme="tcg"] .platform-badge { display: none; }
+        [data-theme="tcg"] .x-head {
+            display: flex; flex: none; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px;
+            background: linear-gradient(180deg, #2c1f3d, #1a1226); border: 1px solid rgba(0, 0, 0, 0.6); border-radius: 8px;
+            box-shadow: inset 0 0 0 1px rgba(232, 185, 72, 0.35);
+        }
+        [data-theme="tcg"] .x-name { font-family: var(--font-display); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.04em; color: #f6e7bd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        [data-theme="tcg"] .x-plat { flex: none; font-family: var(--font-display); font-size: 0.56rem; font-weight: 700; letter-spacing: 0.1em; color: #1a1226; background: var(--accent); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+        [data-theme="tcg"] .cover-container {
+            flex: 1 1 0; min-height: 0; aspect-ratio: auto; border: 2px solid rgba(0, 0, 0, 0.75); border-radius: 4px;
+            box-shadow: inset 0 0 0 1px rgba(232, 185, 72, 0.5), 0 0 0 1px rgba(232, 185, 72, 0.55);
+        }
+        [data-theme="tcg"] .cover-container img { position: absolute; inset: 0; }
+        [data-theme="tcg"] .cover-container::after {
+            top: 0; left: 0; width: 100%; height: 100%; mix-blend-mode: soft-light; transform: translateX(-110%); transition: transform 0.7s ease;
+            background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.7) 42%, rgba(255, 130, 255, 0.55) 50%, rgba(120, 255, 255, 0.55) 58%, transparent 75%);
+        }
+        [data-theme="tcg"] .card:hover .cover-container::after { transform: translateX(110%); }
+        [data-theme="tcg"] .rar-legend .cover-container::after, [data-theme="tcg"] .rar-legend:hover .cover-container::after { animation: foilSweep 3.6s ease-in-out infinite; }
+        [data-theme="tcg"] .metacritic {
+            top: auto; bottom: 8px; right: 8px; width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border-radius: 50%;
+            font-size: 0.85rem; background: radial-gradient(circle at 35% 30%, #3a2a55, #140d20); border: 2px solid var(--accent); box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+        }
+        [data-theme="tcg"] .x-body {
+            display: block; flex: none; padding: 7px 10px 8px; color: #2b1d08; border: 1px solid #6b5320; border-radius: 6px;
+            background: linear-gradient(180deg, #f1e3bf, #dcc994); box-shadow: inset 0 0 12px rgba(120, 80, 10, 0.25);
+        }
+        [data-theme="tcg"] .x-body .x-title { display: none; }
+        [data-theme="tcg"] .x-sub { display: block; font-weight: 700; font-size: 0.98rem; line-height: 1.1; padding-bottom: 3px; border-bottom: 1px solid rgba(80, 50, 10, 0.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        [data-theme="tcg"] .x-dev { display: block; font-style: italic; font-weight: 600; font-size: 0.92rem; margin-top: 3px; color: #4a3410; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        [data-theme="tcg"] .x-row { display: flex; margin-top: 4px; font-family: var(--font-display); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; }
+        [data-theme="tcg"] .x-chip, [data-theme="tcg"] .x-score { display: none; }
+        [data-theme="tcg"] .x-rar { font-weight: 800; }
+        [data-theme="tcg"] .x-rar::before { content: "✦ "; }
+        [data-theme="tcg"] .rar-common .x-rar { color: #6b4a1c; }
+        [data-theme="tcg"] .rar-rare .x-rar { color: #2b5d99; }
+        [data-theme="tcg"] .rar-epic .x-rar { color: #6a2fb0; }
+        [data-theme="tcg"] .rar-legend .x-rar { color: #a8650a; }
+
+        [data-theme="tcg"] .drawer-panel {
+            max-width: 900px; margin: 26px auto 0; background: linear-gradient(180deg, #1d1428, #130c1b); border: 1px solid var(--accent);
+            outline: 1px solid rgba(232, 185, 72, 0.25); outline-offset: 4px; border-radius: 14px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+        [data-theme="tcg"] .panel-header h3 { font-size: 0.95rem; letter-spacing: 0.2em; }
+        [data-theme="tcg"] .form-item label { font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.14em; }
+        [data-theme="tcg"] .empty-state { background: rgba(26, 18, 35, 0.8); border: 1px dashed var(--accent); font-style: italic; }
+
+        [data-theme="tcg"] .modal-backdrop { background: radial-gradient(circle at 50% 30%, rgba(90, 40, 130, 0.55), rgba(8, 4, 12, 0.96) 70%); }
+        [data-theme="tcg"] .modal-content {
+            background: linear-gradient(180deg, #1f1530, #120a1a); border: 2px solid var(--accent); border-radius: 18px;
+            box-shadow: 0 0 0 6px rgba(232, 185, 72, 0.12), 0 30px 80px rgba(0, 0, 0, 0.8);
+        }
+        [data-theme="tcg"] .modal-close { border-radius: 50%; }
+        [data-theme="tcg"] .modal-cover { border: 6px solid #c8952b; border-radius: 12px; outline: 2px solid #5a3b08; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7), 0 0 30px rgba(232, 185, 72, 0.25); }
+        [data-theme="tcg"] .modal-info h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: 0.06em; color: var(--accent); text-transform: uppercase; font-weight: 800; }
+        [data-theme="tcg"] .tag { background: rgba(232, 185, 72, 0.1); border: 1px solid var(--accent); border-radius: 999px; font-size: 1rem; color: var(--text-main); }
+        [data-theme="tcg"] .modal-specs { background: linear-gradient(180deg, #f1e3bf, #dcc994); border: 1px solid #6b5320; border-radius: 8px; }
+        [data-theme="tcg"] .spec-label { color: #6b4a1c; font-family: var(--font-display); font-size: 0.6rem; }
+        [data-theme="tcg"] .spec-val { color: #2b1d08; font-weight: 700; font-size: 1.1rem; }
+        [data-theme="tcg"] .modal-desc { font-size: 1.15rem; color: #d8c8a4; }
+        [data-theme="tcg"] .m-btn { border-radius: 8px; border: 1px solid rgba(0, 0, 0, 0.4); font-size: 0.72rem; letter-spacing: 0.12em; }
+        [data-theme="tcg"] .modal-gallery-section h4 { letter-spacing: 0.2em; }
+        [data-theme="tcg"] .screenshots-grid img { border: 1px solid var(--accent); border-radius: 6px; }
+
+        /* =========================================================================
+           8. MOSAICO + DOCK  ·  muro de pósters a sangre con barra flotante tipo cristal
+           ========================================================================= */
+        [data-theme="mosaic"] {
+            --font-display: 'Unbounded', 'Arial Black', sans-serif;
+            --font-body: 'Manrope', system-ui, sans-serif;
+            --bg-main: #050506;
+            --bg-secondary: #0e0e11;
+            --bg-card: #0e0e11;
+            --bg-glass: rgba(18, 18, 22, 0.72);
+            --text-main: #f5f5f7;
+            --text-muted: #9b9ba6;
+            --accent: #d4ff3a;
+            --accent-2: #ff4d8d;
+            --accent-glow: rgba(212, 255, 58, 0.3);
+            --border-color: rgba(255, 255, 255, 0.12);
+            --card-radius: 0px;
+            --card-clip: none;
+            --btn-clip: none;
+            --bg-pattern: none;
+            --bg-size: auto;
+            --telegram: #2aa6e8;
+            --hltb: #ff4d8d;
+            --youtube: #ff3b3b;
+        }
+        [data-theme="mosaic"] body { padding-bottom: 210px; }
+        [data-theme="mosaic"] header {
+            position: static; display: block; background: transparent; border: none; box-shadow: none; backdrop-filter: none;
+            -webkit-backdrop-filter: none; padding: 36px 28px 8px;
+        }
+        [data-theme="mosaic"] .brand-box { flex-direction: column; align-items: flex-start; gap: 12px; }
+        [data-theme="mosaic"] .hud-status-dot { display: none; }
+        [data-theme="mosaic"] .logo { font-size: clamp(2.4rem, 9vw, 7rem); line-height: 0.9; letter-spacing: -0.06em; font-weight: 800; text-transform: lowercase; gap: 0; }
+        [data-theme="mosaic"] .logo span.neon { color: var(--accent); text-shadow: none; }
+        [data-theme="mosaic"] .brand-sub { display: flex; align-items: center; gap: 12px; font-size: 0.82rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+        [data-theme="mosaic"] .brand-sub::before { content: ""; width: 34px; height: 2px; background: var(--accent); }
+
+        [data-theme="mosaic"] #dock {
+            display: flex; flex-direction: column; gap: 4px; position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+            width: min(1000px, calc(100vw - 24px)); z-index: 300; padding: 8px; border-radius: 28px;
+            background: rgba(22, 22, 27, 0.72); backdrop-filter: blur(24px) saturate(170%); -webkit-backdrop-filter: blur(24px) saturate(170%);
+            border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+        [data-theme="mosaic"] #dock .platform-tabs { padding: 2px 4px 6px; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+        [data-theme="mosaic"] #dock .platform-tabs::-webkit-scrollbar { display: none; }
+        [data-theme="mosaic"] #dock .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+        [data-theme="mosaic"] .tab-btn {
+            background: rgba(255, 255, 255, 0.06); border: none; border-radius: 999px; color: var(--text-muted); font-size: 0.8rem;
+            font-weight: 700; text-transform: none; letter-spacing: 0; padding: 8px 14px;
+        }
+        [data-theme="mosaic"] .tab-btn:hover { background: rgba(255, 255, 255, 0.13); color: var(--text-main); transform: none; }
+        [data-theme="mosaic"] .tab-btn.active { background: var(--accent); color: #0a0a0a; box-shadow: none; }
+        [data-theme="mosaic"] .tab-count { background: rgba(0, 0, 0, 0.22); }
+        [data-theme="mosaic"] #searchInput { flex: 1 1 220px; background: rgba(255, 255, 255, 0.07); border: none; border-radius: 999px; padding: 11px 18px; font-weight: 600; }
+        [data-theme="mosaic"] #themeSelector { background: rgba(255, 255, 255, 0.07); border: none; border-radius: 999px; padding: 11px 16px; font-size: 0.85rem; }
+        [data-theme="mosaic"] .btn {
+            border-radius: 999px; font-size: 0.78rem; font-weight: 800; text-transform: none; letter-spacing: 0; padding: 11px 16px;
+            background: rgba(255, 255, 255, 0.08); color: var(--text-main); border: none; box-shadow: none;
+        }
+        [data-theme="mosaic"] .btn:hover { background: rgba(255, 255, 255, 0.16); transform: none; filter: none; box-shadow: none; }
+        [data-theme="mosaic"] #btnToggleImport { background: var(--accent); color: #0a0a0a; }
+        [data-theme="mosaic"] #btnToggleImport:hover { background: var(--accent); filter: brightness(1.1); }
+        [data-theme="mosaic"] .btn-danger { background: #ff3b3b; color: #fff; }
+
+        [data-theme="mosaic"] #statusBar {
+            position: fixed; left: 50%; bottom: 150px; transform: translateX(-50%); z-index: 310; background: rgba(22, 22, 27, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 999px; padding: 10px 18px; font-size: 0.82rem; font-weight: 700;
+            color: var(--text-main); text-shadow: none; letter-spacing: 0; max-width: calc(100vw - 28px); backdrop-filter: blur(16px);
+        }
+        [data-theme="mosaic"] #statusBar:empty { display: none; }
+
+        [data-theme="mosaic"] .grid {
+            grid-template-columns: repeat(auto-fill, minmax(clamp(130px, 15vw, 200px), 1fr)); grid-auto-rows: clamp(210px, 22vw, 290px);
+            grid-auto-flow: dense; gap: 3px; padding: 22px 0 0;
+        }
+        [data-theme="mosaic"] .card { height: 100%; border: none; border-radius: 0; box-shadow: none; background: #000; }
+        [data-theme="mosaic"] .card::before, [data-theme="mosaic"] .cover-container::after { display: none; }
+        [data-theme="mosaic"] .card:nth-child(9n+1) { grid-column: span 2; grid-row: span 2; }
+        [data-theme="mosaic"] .card:nth-child(11n+6) { grid-row: span 2; }
+        [data-theme="mosaic"] .card:hover { transform: scale(1.045); z-index: 10; border: none; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85); }
+        [data-theme="mosaic"] .cover-container { height: 100%; aspect-ratio: auto; }
+        [data-theme="mosaic"] .cover-container img { filter: saturate(0.8) brightness(0.82); transition: filter 0.4s, transform 0.6s; }
+        [data-theme="mosaic"] .card:hover .cover-container img { filter: none; transform: scale(1.08); }
+        [data-theme="mosaic"] .card-overlay { opacity: 0; transition: opacity 0.3s; padding: 14px; background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.35) 45%, transparent 72%); }
+        [data-theme="mosaic"] .card:hover .card-overlay { opacity: 1; }
+        [data-theme="mosaic"] .game-title { font-size: 0.72rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; }
+        [data-theme="mosaic"] .card:nth-child(9n+1) .game-title { font-size: 1.25rem; }
+        [data-theme="mosaic"] .game-meta { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        [data-theme="mosaic"] .platform-badge {
+            opacity: 0; transition: opacity 0.3s; top: 10px; left: 10px; background: var(--accent); color: #0a0a0a; border: none;
+            border-radius: 999px; font-family: var(--font-body); font-size: 0.6rem; font-weight: 800; backdrop-filter: none;
+        }
+        [data-theme="mosaic"] .metacritic { opacity: 0; transition: opacity 0.3s; top: 10px; right: 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.72); font-family: var(--font-body); font-size: 0.72rem; box-shadow: none; }
+        [data-theme="mosaic"] .card:hover .platform-badge, [data-theme="mosaic"] .card:hover .metacritic { opacity: 1; }
+        @media (hover: none) {
+            [data-theme="mosaic"] .card-overlay, [data-theme="mosaic"] .platform-badge, [data-theme="mosaic"] .metacritic { opacity: 1; }
+        }
+        [data-theme="mosaic"] .empty-state { margin: 0 28px; background: transparent; border: 1px dashed rgba(255, 255, 255, 0.2); border-radius: 24px; }
+
+        [data-theme="mosaic"] .drawer-panel.active {
+            display: block; position: fixed; z-index: 500; top: 50%; left: 50%; margin: 0; width: min(720px, calc(100vw - 28px));
+            max-height: calc(100vh - 80px); overflow: auto; background: rgba(18, 18, 22, 0.94); backdrop-filter: blur(26px);
+            border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 26px; animation: panelPop 0.25s ease; transform: translate(-50%, -50%);
+            box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.62), 0 30px 90px rgba(0, 0, 0, 0.7);
+        }
+        [data-theme="mosaic"] .modal-backdrop { background: rgba(5, 5, 6, 0.96); backdrop-filter: blur(30px); }
+        [data-theme="mosaic"] .modal-content { background: transparent; border: none; box-shadow: none; max-width: 1100px; border-radius: 0; }
+        [data-theme="mosaic"] .modal-close { top: 10px; right: 10px; width: 48px; height: 48px; background: rgba(255, 255, 255, 0.08); color: #fff; border: none; }
+        [data-theme="mosaic"] .modal-close:hover { background: var(--accent); color: #0a0a0a; }
+        [data-theme="mosaic"] .modal-hero { grid-template-columns: minmax(220px, 360px) 1fr; gap: 48px; padding: 52px 20px 24px; background: none; }
+        [data-theme="mosaic"] .modal-cover { border: none; border-radius: 6px; box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.1); }
+        [data-theme="mosaic"] .modal-info h2 { font-size: clamp(1.6rem, 3.6vw, 3rem); line-height: 1; letter-spacing: -0.04em; font-weight: 800; }
+        [data-theme="mosaic"] .tag { background: transparent; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; color: var(--text-main); }
+        [data-theme="mosaic"] .modal-specs { background: none; border-left: none; border-top: 1px solid rgba(255, 255, 255, 0.14); border-radius: 0; padding: 18px 0; }
+        [data-theme="mosaic"] .modal-desc { font-size: 1.02rem; max-height: 180px; }
+        [data-theme="mosaic"] .m-btn { border-radius: 999px; text-transform: none; letter-spacing: 0; font-size: 0.88rem; font-weight: 800; }
+        [data-theme="mosaic"] .modal-gallery-section { padding: 0 20px 28px; }
+        [data-theme="mosaic"] .screenshots-grid img { border: none; border-radius: 6px; }
+        @media (max-width: 720px) {
+            [data-theme="mosaic"] .modal-hero { grid-template-columns: 1fr; gap: 24px; }
+            [data-theme="mosaic"] header { padding: 24px 16px 4px; }
+        }
     </style>
 </head>
 <body>
@@ -918,6 +1339,7 @@
     <div class="brand-box">
         <div class="hud-status-dot"></div>
         <div class="logo">TELE<span class="neon">GAMES</span></div>
+        <div class="brand-sub">Bóveda de backups · <span id="libCount">0 juegos</span></div>
     </div>
     <div class="controls">
         <input type="text" id="searchInput" placeholder="🔍 Filtrar título o género...">
@@ -926,16 +1348,19 @@
             <option value="arcade">👾 Estilo: Arcade Retro 16-Bit</option>
             <option value="nextgen">💠 Estilo: Console Next-Gen</option>
             <option value="tactical">☢️ Estilo: Tactical / Doom</option>
-            <option value="synthwave">🌆 Estilo: Synthwave Outrun</option>
-            <option value="matrix">💻 Estilo: Matrix Terminal</option>
-            <option value="crimson">🎯 Estilo: Esports Crimson</option>
-            <option value="aurora">🌌 Estilo: Aurora Glass</option>
+            <option value="brutal">🟨 Rediseño: Neo-Brutal Pop</option>
+            <option value="launcher">🖥️ Rediseño: Launcher Pro (barra lateral)</option>
+            <option value="tcg">🃏 Rediseño: Grimorio TCG (cartas)</option>
+            <option value="mosaic">🧱 Rediseño: Mosaico + Dock</option>
         </select>
         <button id="btnReloadApp" type="button" class="btn btn-refresh" title="Actualizar / Recargar Interfaz">🔄 Actualizar</button>
         <button id="btnToggleImport" type="button" class="btn">📂 Importar TXT</button>
         <button id="btnToggleApi" type="button" class="btn btn-outline">🔑 APIs</button>
     </div>
 </header>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>★ TELEGAMES ★ TU BÓVEDA GAMING ★ BACKUPS EN TELEGRAM ★ JUEGA SIN LÍMITES ★ TELEGAMES ★ TU BÓVEDA GAMING ★ BACKUPS EN TELEGRAM ★ JUEGA SIN LÍMITES ★ TELEGAMES ★ TU BÓVEDA GAMING ★ BACKUPS EN TELEGRAM ★ JUEGA SIN LÍMITES ★ TELEGAMES ★ TU BÓVEDA GAMING ★ BACKUPS EN TELEGRAM ★ JUEGA SIN LÍMITES </span><span>★ TELEGAMES ★ TU BÓVEDA GAMING ★ BACKUPS EN TELEGRAM ★ JUEGA SIN LÍMITES ★ TELEGAMES ★ TU BÓVEDA GAMING ★ BACKUPS EN TELEGRAM ★ JUEGA SIN LÍMITES ★ TELEGAMES ★ TU BÓVEDA GAMING ★ BACKUPS EN TELEGRAM ★ JUEGA SIN LÍMITES ★ TELEGAMES ★ TU BÓVEDA GAMING ★ BACKUPS EN TELEGRAM ★ JUEGA SIN LÍMITES </span></div></div>
+<div id="dock"></div>
 
 <!-- PANEL 1: CONFIGURACIÓN DE CLAVES API -->
 <div id="apiPanel" class="drawer-panel">
@@ -1030,9 +1455,32 @@ document.addEventListener('DOMContentLoaded', () => {
     const gameModal = document.getElementById('gameModal');
     const modalBody = document.getElementById('modalBody');
 
-    const savedTheme = localStorage.getItem('telegames_theme') || 'cyberpunk';
-    document.documentElement.setAttribute('data-theme', savedTheme);
-    themeSelector.value = savedTheme;
+    const headerEl = document.querySelector('header');
+    const controlsEl = headerEl.querySelector('.controls');
+    const dockEl = document.getElementById('dock');
+
+    // Cada rediseño puede reubicar partes de la interfaz (menú lateral, dock flotante...)
+    function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        themeSelector.value = theme;
+        try { localStorage.setItem('telegames_theme', theme); } catch (e) {}
+
+        if (theme === 'launcher') {
+            if (controlsEl.parentNode !== headerEl) headerEl.appendChild(controlsEl);
+            headerEl.appendChild(platformTabs);
+        } else if (theme === 'mosaic') {
+            dockEl.appendChild(platformTabs);
+            dockEl.appendChild(controlsEl);
+        } else {
+            if (controlsEl.parentNode !== headerEl) headerEl.appendChild(controlsEl);
+            if (platformTabs.nextElementSibling !== statusBar) statusBar.parentNode.insertBefore(platformTabs, statusBar);
+        }
+    }
+
+    let savedTheme = 'cyberpunk';
+    try { savedTheme = localStorage.getItem('telegames_theme') || 'cyberpunk'; } catch (e) {}
+    if (![...themeSelector.options].some(o => o.value === savedTheme)) savedTheme = 'cyberpunk';
+    applyTheme(savedTheme);
 
     const savedRawg = localStorage.getItem('telegames_rawg') || '';
     const savedSgdb = localStorage.getItem('telegames_sgdb') || '';
@@ -1061,9 +1509,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     themeSelector.addEventListener('change', (e) => {
-        const theme = e.target.value;
-        document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem('telegames_theme', theme);
+        applyTheme(e.target.value);
     });
 
     searchInput.addEventListener('input', () => {
@@ -1346,6 +1792,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updateUI() {
+        const libCount = document.getElementById('libCount');
+        if (libCount) libCount.textContent = `${gamesLibrary.length} ${gamesLibrary.length === 1 ? 'juego' : 'juegos'}`;
         renderPlatformTabs();
         renderFilteredGames();
     }
@@ -1391,6 +1839,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Rareza (solo la usan los diseños con estética de cartas) según nota Metacritic
+    function rarityOf(game) {
+        const m = Number(game.metacritic) || 0;
+        if (m >= 90) return ['legend', 'Legendaria'];
+        if (m >= 80) return ['epic', 'Épica'];
+        if (m >= 65) return ['rare', 'Rara'];
+        return ['common', 'Común'];
+    }
+
     function renderFilteredGames() {
         const query = searchInput.value.toLowerCase();
 
@@ -1413,7 +1870,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         filtered.forEach(game => {
             const card = document.createElement('div');
-            card.className = 'card';
+            const [rarKey, rarLabel] = rarityOf(game);
+            card.className = `card rar-${rarKey}`;
             card.title = 'Clic para abrir ficha completa';
 
             let mcBadge = '';
@@ -1422,7 +1880,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 mcBadge = `<div class="metacritic ${colorClass}" title="Metacritic">${game.metacritic}</div>`;
             }
 
+            const subline = [game.genres, game.year].filter(Boolean).join(' — ');
+            const hasDev = game.developers && game.developers !== 'No especificado';
             card.innerHTML = `
+                <div class="x-head"><span class="x-name">${game.title}</span><span class="x-plat">${game.platform}</span></div>
                 <div class="cover-container">
                     <div class="platform-badge">${game.platform}</div>
                     ${mcBadge}
@@ -1431,6 +1892,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div class="game-title">${game.title}</div>
                         <div class="game-meta">${[game.year, game.genres].filter(Boolean).join(' • ')}</div>
                     </div>
+                </div>
+                <div class="x-body">
+                    <div class="x-title">${game.title}</div>
+                    <div class="x-sub">${subline}</div>
+                    ${hasDev ? `<div class="x-dev">${game.developers}</div>` : ''}
+                    <div class="x-row"><span class="x-chip">${game.platform}</span><span class="x-rar">${rarLabel}</span>${game.metacritic ? `<span class="x-score">${game.metacritic}</span>` : ''}</div>
                 </div>
             `;
 
