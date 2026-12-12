@@ -236,7 +236,7 @@
 
     async function parseAndFetchGames(text, rawgKey, sgdbKey) {
         const lines = text.split('\n');
-        // Expresión regular exacta para capturar [Nombre](https://t.me...)
+        // Expresión regular exacta para capturar [Nombre](https://t.me/...)
         const regex = /^\[(.*?)\]\s*\((https:\/\/t\.me\/.*?)\)/;
         const parsedGames = [];
 
@@ -254,7 +254,7 @@
         }
 
         if (parsedGames.length === 0) {
-            alert('No se encontraron juegos con el formato [Nombre](https://t.me...) en el archivo.');
+            alert('No se encontraron juegos con el formato [Nombre](https://t.me/...) en el archivo.');
             return;
         }
 
@@ -277,10 +277,10 @@
             }
 
             statusBar.innerText = `Descargando ficha (${i + 1}/${parsedGames.length}): ${item.title}...`;
-
+            
             const gameData = await fetchGameMetadata(item.title, item.link, rawgKey, sgdbKey);
             updatedLibrary.push(gameData);
-
+            
             // Guardado progresivo y renderizado en tiempo real
             gamesLibrary = updatedLibrary;
             localStorage.setItem('telegames_data', JSON.stringify(gamesLibrary));
