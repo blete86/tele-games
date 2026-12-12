@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeleGames - Tu Biblioteca Privada</title>
+    <style>
+        :root {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --telegram: #229ED9;
+            --hltb: #e11d48;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        
+        body { background-color: var(--bg-main); color: var(--text-main); padding-bottom: 50px; }
+
+        /* Cabecera y Controles */
+        header {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 5%;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--accent); letter-spacing: 1px; }
+        .logo span { color: var(--text-main); }
+
+        .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+        input[type="text"], input[type="password"] {
+            background: var(--bg-card);
+            border: 1px solid #334155;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        input:focus { border-color: var(--accent); }
+
+        .btn {
+            background: var(--accent);
+            color: #0f172a;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn-outline { background: transparent; border: 1px solid #475569; color: var(--text-main); }
+        .btn-danger { background: #ef4444; color: white; }
+
+        /* Panel de Configuración (APIs y TXT) */
+        #configPanel {
+            background: var(--bg-card);
+            margin: 20px 5%;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            display: none;
+        }
+        #configPanel.active { display: block; }
+        .config-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 15px; }
+        .config-item label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 5px; }
+        .config-item input { width: 100%; }
+
+        /* Barra de estado y carga */
+        #statusBar { text-align: center; padding: 10px; color: var(--accent); font-size: 0.9rem; }
+
+        /* Cuadrícula de Juegos */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+            padding: 20px 5%;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.4); border-color: var(--accent); }
+
+        .cover-container {
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            background: #0b1120;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s;
+        }
+
+        .metacritic {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid currentColor;
+        }
+        .mc-green { color: #4ade80; }
+        .mc-yellow { color: #facc15; }
+        .mc-red { color: #f87171; }
+
+        .card-body { padding: 15px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+        .game-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 5px; line-height: 1.3; }
+        .game-meta { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 15px; }
+
+        .card-actions { display: flex; flex-direction: column; gap: 8px; }
+        
+        .action-btn {
+            text-decoration: none;
+            text-align: center;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: block;
+        }
+        .btn-tg { background: var(--telegram); color: white; }
+        .btn-hltb { background: #334155; color: #e2e8f0; }
+        .btn-hltb:hover { background: var(--hltb); color: white; }
+
+        .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Tele<span>Games</span></div>
+    <div class="controls">
+        <input type="text" id="searchInput" placeholder="Buscar juego..." oninput="filterGames()">
+        <button class="btn btn-outline" onclick="toggleConfig()">⚙️ Configurar / Cargar TXT</button>
+    </div>
+</header>
+
+<div id="configPanel" class="active">
+    <h3>Configuración Privada (Se guarda solo en tu navegador)</h3>
+    <div class="config-grid">
+        <div class="config-item">
+            <label>1. RAWG API Key (Datos y Metacritic)</label>
+            <input type="password" id="rawgKey" placeholder="Pega tu API Key de RAWG">
+        </div>
+        <div class="config-item">
+            <label>2. SteamGridDB API Key (Carátulas verticales)</label>
+            <input type="password" id="sgdbKey" placeholder="Pega tu API Key de SteamGridDB">
+        </div>
+        <div class="config-item">
+            <label>3. Cargar tu archivo .txt privado</label>
+            <input type="file" id="txtFile" accept=".txt">
+        </div>
+    </div>
+    <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <button class="btn" onclick="saveAndProcess()">💾 Guardar Claves y Procesar TXT</button>
+        <button class="btn btn-danger" onclick="clearData()">🗑️ Borrar todos mis datos locales</button>
+    </div>
+</div>
+
+<div id="statusBar"></div>
+<div id="gamesGrid" class="grid"></div>
+
+<script>
+    let gamesLibrary = JSON.parse(localStorage.getItem('telegames_data')) || [];
+    
+    // Cargar claves guardadas al iniciar
+    document.getElementById('rawgKey').value = localStorage.getItem('telegames_rawg') || '';
+    document.getElementById('sgdbKey').value = localStorage.getItem('telegames_sgdb') || '';
+
+    // Si ya hay juegos guardados, ocultar panel de config y mostrar biblioteca
+    if (gamesLibrary.length > 0) {
+        document.getElementById('configPanel').classList.remove('active');
+        renderGames(gamesLibrary);
+    }
+
+    function toggleConfig() {
+        document.getElementById('configPanel').classList.toggle('active');
+    }
+
+    function clearData() {
+        if (confirm('¿Seguro que quieres borrar tus claves y la lista de juegos de este navegador?')) {
+            localStorage.removeItem('telegames_data');
+            localStorage.removeItem('telegames_rawg');
+            localStorage.removeItem('telegames_sgdb');
+            location.reload();
+        }
+    }
+
+    async function saveAndProcess() {
+        const rawgKey = document.getElementById('rawgKey').value.trim();
+        const sgdbKey = document.getElementById('sgdbKey').value.trim();
+        const fileInput = document.getElementById('txtFile');
+
+        localStorage.setItem('telegames_rawg', rawgKey);
+        localStorage.setItem('telegames_sgdb', sgdbKey);
+
+        if (fileInput.files.length === 0) {
+            alert('Claves guardadas. Selecciona un archivo .txt si deseas importar juegos.');
+            return;
+        }
+
+        const file = fileInput.files[0];
+        const text = await file.text();
+        parseAndFetchGames(text, rawgKey, sgdbKey);
+    }
+
+    async function parseAndFetchGames(text, rawgKey, sgdbKey) {
+        const lines = text.split('\n');
+        // Expresión regular exacta para capturar [Nombre](https://t.me...)
+        const regex = /^\[(.*?)\]\s*\((https:\/\/t\.me\/.*?)\)/;
+        const parsedGames = [];
+
+        for (let line of lines) {
+            line = line.trim();
+            const match = line.match(regex);
+            if (match) {
+                const title = match[1].trim();
+                const link = match[2].trim();
+                // Ignorar si es la línea del emulador o menús por si acaso
+                if (!title.toLowerCase().startsWith('emulador:') && !title.toLowerCase().startsWith('menu ')) {
+                    parsedGames.push({ title, link });
+                }
+            }
+        }
+
+        if (parsedGames.length === 0) {
+            alert('No se encontraron juegos con el formato [Nombre](https://t.me...) en el archivo.');
+            return;
+        }
+
+        document.getElementById('configPanel').classList.remove('active');
+        const statusBar = document.getElementById('statusBar');
+
+        // Mantener datos ya descargados previamente para no gastar peticiones innecesarias
+        const existingMap = new Map(gamesLibrary.map(g => [g.title, g]));
+        const updatedLibrary = [];
+
+        for (let i = 0; i < parsedGames.length; i++) {
+            const item = parsedGames[i];
+            
+            // Si ya lo tenemos guardado con carátula, solo actualizamos su enlace de Telegram
+            if (existingMap.has(item.title) && existingMap.get(item.title).cover) {
+                const cached = existingMap.get(item.title);
+                cached.link = item.link;
+                updatedLibrary.push(cached);
+                continue;
+            }
+
+            statusBar.innerText = `Descargando ficha (${i + 1}/${parsedGames.length}): ${item.title}...`;
+
+            const gameData = await fetchGameMetadata(item.title, item.link, rawgKey, sgdbKey);
+            updatedLibrary.push(gameData);
+
+            // Guardado progresivo y renderizado en tiempo real
+            gamesLibrary = updatedLibrary;
+            localStorage.setItem('telegames_data', JSON.stringify(gamesLibrary));
+            renderGames(gamesLibrary);
+
+            // Pequeña pausa para respetar límites de las APIs gratuitas
+            await new Promise(r => setTimeout(r, 350));
+        }
+
+        statusBar.innerText = `¡Biblioteca lista! ${updatedLibrary.length} juegos cargados.`;
+        setTimeout(() => { statusBar.innerText = ''; }, 4000);
+    }
+
+    async function fetchGameMetadata(title, link, rawgKey, sgdbKey) {
+        let info = {
+            title: title,
+            link: link,
+            cover: 'https://placehold.co/600x900/1e293b/94a3b8?text=' + encodeURIComponent(title),
+            year: '',
+            genres: '',
+            metacritic: null
+        };
+
+        // 1. Consultar RAWG (Año, Género, Metacritic y fallback de imagen)
+        if (rawgKey) {
+            try {
+                const res = await fetch(`https://api.rawg.io/api/games?key=${rawgKey}&search=${encodeURIComponent(title)}&page_size=1`);
+                const data = await res.json();
+                if (data.results && data.results.length > 0) {
+                    const game = data.results[0];
+                    info.year = game.released ? game.released.split('-')[0] : '';
+                    info.genres = game.genres ? game.genres.map(g => g.name).slice(0, 2).join(', ') : '';
+                    info.metacritic = game.metacritic;
+                    if (game.background_image) info.cover = game.background_image;
+                }
+            } catch (e) { console.error('Error RAWG:', e); }
+        }
+
+        // 2. Consultar SteamGridDB (Carátula vertical 600x900 usando CORS proxy)
+        if (sgdbKey) {
+            try {
+                const proxy = 'https://corsproxy.io/?';
+                const searchUrl = encodeURIComponent(`https://www.steamgriddb.com/api/v2/search/autocomplete/${encodeURIComponent(title)}`);
+                const searchRes = await fetch(proxy + searchUrl, {
+                    headers: { 'Authorization': `Bearer ${sgdbKey}` }
+                });
+                const searchData = await searchRes.json();
+
+                if (searchData.success && searchData.data.length > 0) {
+                    const gameId = searchData.data[0].id;
+                    const gridUrl = encodeURIComponent(`https://www.steamgriddb.com/api/v2/grids/game/${gameId}?dimensions=600x900`);
+                    const gridRes = await fetch(proxy + gridUrl, {
+                        headers: { 'Authorization': `Bearer ${sgdbKey}` }
+                    });
+                    const gridData = await gridRes.json();
+
+                    if (gridData.success && gridData.data.length > 0) {
+                        info.cover = gridData.data[0].url;
+                    }
+                }
+            } catch (e) { console.error('Error SteamGridDB:', e); }
+        }
+
+        return info;
+    }
+
+    function renderGames(list) {
+        const grid = document.getElementById('gamesGrid');
+        if (list.length === 0) {
+            grid.innerHTML = `<div class="empty-state" style="grid-column: 1/-1;">No hay juegos que mostrar. Abre la configuración arriba para cargar tu archivo .txt.</div>`;
+            return;
+        }
+
+        grid.innerHTML = list.map(game => {
+            let mcBadge = '';
+            if (game.metacritic) {
+                const colorClass = game.metacritic >= 75 ? 'mc-green' : (game.metacritic >= 50 ? 'mc-yellow' : 'mc-red');
+                mcBadge = `<div class="metacritic ${colorClass}" title="Puntuación Metacritic">${game.metacritic}</div>`;
+            }
+
+            const hltbUrl = `https://howlongtobeat.com/?q=${encodeURIComponent(game.title)}`;
+
+            return `
+                <div class="card">
+                    <div class="cover-container">
+                        ${mcBadge}
+                        <img src="${game.cover}" alt="${game.title}" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <div class="game-title">${game.title}</div>
+                            <div class="game-meta">${[game.year, game.genres].filter(Boolean).join(' • ') || 'Nintendo Switch'}</div>
+                        </div>
+                        <div class="card-actions">
+                            <a href="${game.link}" target="_blank" rel="noopener noreferrer" class="action-btn btn-tg">✈️ Abrir en Telegram</a>
+                            <a href="${hltbUrl}" target="_blank" rel="noopener noreferrer" class="action-btn btn-hltb">⏱️ Ver duración (HLTB)</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function filterGames() {
+        const query = document.getElementById('searchInput').value.toLowerCase();
+        const filtered = gamesLibrary.filter(g => 
+            g.title.toLowerCase().includes(query) || 
+            (g.genres && g.genres.toLowerCase().includes(query))
+        );
+        renderGames(filtered);
+    }
+</script>
+
+</body>
+</html>
