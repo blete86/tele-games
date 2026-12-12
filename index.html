@@ -507,7 +507,7 @@
     </div>
 </header>
 
-<!-- PANEL 1: CONFIGURACIÓN DE CLAVES API (INDEPENDIENTE) -->
+<!-- PANEL 1: CONFIGURACIÓN DE CLAVES API -->
 <div id="apiPanel" class="drawer-panel">
     <div class="panel-header">
         <h3>🔑 Configuración de Claves API (Almacenamiento Privado Local)</h3>
@@ -515,21 +515,22 @@
     </div>
     <div class="panel-grid">
         <div class="form-item">
-            <label>1. RAWG API Key (Fichas, Fotos, Fabricante, Metacritic)</label>
-            <input type="password" id="rawgKey" placeholder="Pega aquí tu API Key de RAWG.io">
+            <label>1. SteamGridDB API Key (Carátulas Verticales HD)</label>
+            <input type="password" id="sgdbKey" placeholder="Pega aquí tu API Key de SteamGridDB">
         </div>
         <div class="form-item">
-            <label>2. SteamGridDB API Key (Carátulas Verticales HD)</label>
-            <input type="password" id="sgdbKey" placeholder="Pega aquí tu API Key de SteamGridDB">
+            <label>2. RAWG API Key (Fichas, Fotos, Fabricante, Metacritic)</label>
+            <input type="password" id="rawgKey" placeholder="Pega aquí tu API Key de RAWG.io">
         </div>
     </div>
     <div class="panel-actions">
         <button id="btnSaveApi" type="button" class="btn">💾 Guardar Claves API</button>
+        <button id="btnRefreshCovers" type="button" class="btn btn-outline">🔄 Re-descargar Carátulas Verticales</button>
         <span id="apiFeedback" style="color: var(--accent); font-size: 0.85rem; font-weight: 700;"></span>
     </div>
 </div>
 
-<!-- PANEL 2: IMPORTAR ARCHIVO TXT POR PLATAFORMA (INDEPENDIENTE) -->
+<!-- PANEL 2: IMPORTAR ARCHIVO TXT POR PLATAFORMA -->
 <div id="importPanel" class="drawer-panel">
     <div class="panel-header">
         <h3>📂 Importar Lista de Juegos (.TXT)</h3>
@@ -584,7 +585,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     let currentPlatformFilter = 'ALL';
 
-    // Elementos del DOM
     const searchInput = document.getElementById('searchInput');
     const themeSelector = document.getElementById('themeSelector');
     const apiPanel = document.getElementById('apiPanel');
@@ -600,7 +600,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const gameModal = document.getElementById('gameModal');
     const modalBody = document.getElementById('modalBody');
 
-    // Restaurar tema y claves
     const savedTheme = localStorage.getItem('telegames_theme') || 'cyberpunk';
     document.documentElement.setAttribute('data-theme', savedTheme);
     themeSelector.value = savedTheme;
@@ -616,7 +615,6 @@ document.addEventListener('DOMContentLoaded', () => {
         togglePanel('importPanel');
     }
 
-    // Eventos de Cabecera y Paneles
     themeSelector.addEventListener('change', (e) => {
         const theme = e.target.value;
         document.documentElement.setAttribute('data-theme', theme);
@@ -646,7 +644,6 @@ document.addEventListener('DOMContentLoaded', () => {
         importPanel.classList.remove('active');
     }
 
-    // Guardar Claves API
     document.getElementById('btnSaveApi').addEventListener('click', () => {
         const rKey = rawgKeyInput.value.trim();
         const sKey = sgdbKeyInput.value.trim();
@@ -665,7 +662,35 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 1200);
     });
 
-    // Borrar Juegos
+    // Botón para actualizar carátulas verticales si antes se descargaron solo de RAWG
+    document.getElementById('btnRefreshCovers').addEventListener('click', async () => {
+        const sKey = sgdbKeyInput.value.trim() || localStorage.getItem('telegames_sgdb');
+        if (!sKey) {
+            alert('Introduce primero tu API Key de SteamGridDB para descargar carátulas verticales.');
+            return;
+        }
+        if (gamesLibrary.length === 0) {
+            alert('Aún no tienes juegos en la bóveda.');
+            return;
+        }
+        localStorage.setItem('telegames_sgdb', sKey);
+        closeAllPanels();
+
+        for (let i = 0; i < gamesLibrary.length; i++) {
+            const game = gamesLibrary[i];
+            statusBar.innerText = `🎨 Buscando carátula vertical (${i + 1}/${gamesLibrary.length}): ${game.title}...`;
+            const verticalCover = await fetchSteamGridCover(game.title, sKey);
+            if (verticalCover) {
+                game.cover = verticalCover;
+                localStorage.setItem('telegames_v3_data', JSON.stringify(gamesLibrary));
+                updateUI();
+            }
+            await new Promise(r => setTimeout(r, 350));
+        }
+        statusBar.innerText = '✅ ¡Carátulas verticales actualizadas!';
+        setTimeout(() => { statusBar.innerText = ''; }, 3500);
+    });
+
     document.getElementById('btnClearData').addEventListener('click', () => {
         if (confirm('¿Seguro que quieres borrar todos los juegos importados? (Tus claves API seguirán guardadas).')) {
             localStorage.removeItem('telegames_v3_data');
@@ -675,7 +700,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Importar TXT
     document.getElementById('btnImportTxt').addEventListener('click', () => {
         const selectedPlatform = platformSelect.value;
         const rKey = localStorage.getItem('telegames_rawg') || rawgKeyInput.value.trim();
@@ -740,7 +764,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 continue;
             }
 
-            statusBar.innerText = `⚡ [${item.platform}] Descargando ficha (${i + 1}/${parsedGames.length}): ${item.title}...`;
+            statusBar.innerText = `⚡ [${item.platform}] Descargando carátula y ficha (${i + 1}/${parsedGames.length}): ${item.title}...`;
 
             const gameData = await fetchRichGameMetadata(item.title, item.link, item.platform, rawgKey, sgdbKey);
             existingMap.set(uniqueKey, gameData);
@@ -762,6 +786,62 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => { statusBar.innerText = ''; }, 4500);
     }
 
+    // Limpia caracteres especiales o subtítulos largos para mejorar la precisión de búsqueda
+    function cleanTitleForSearch(title) {
+        return title
+            .replace(/[:꞉–—-]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    // Función dedicada a obtener carátulas verticales (600x900) desde SteamGridDB con múltiples proxies CORS de respaldo
+    async function fetchSteamGridCover(title, sgdbKey) {
+        if (!sgdbKey) return null;
+
+        const cleanTitle = cleanTitleForSearch(title);
+        const proxies = [
+            (url) => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+            (url) => `https://corsproxy.io/?url=${encodeURIComponent(url)}`,
+            (url) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`
+        ];
+
+        async function fetchWithFallback(targetUrl) {
+            for (const buildProxy of proxies) {
+                try {
+                    const res = await fetch(buildProxy(targetUrl), {
+                        headers: { 'Authorization': `Bearer ${sgdbKey}` }
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && data.success) return data;
+                    }
+                } catch (e) {
+                    // Probar siguiente proxy
+                }
+            }
+            return null;
+        }
+
+        try {
+            const searchUrl = `https://www.steamgriddb.com/api/v2/search/autocomplete/${encodeURIComponent(cleanTitle)}`;
+            const searchData = await fetchWithFallback(searchUrl);
+
+            if (searchData && searchData.data && searchData.data.length > 0) {
+                const gameId = searchData.data[0].id;
+                // Priorizar carátulas oficiales/estáticas verticales 600x900
+                const gridUrl = `https://www.steamgriddb.com/api/v2/grids/game/${gameId}?dimensions=600x900&types=static`;
+                const gridData = await fetchWithFallback(gridUrl);
+
+                if (gridData && gridData.data && gridData.data.length > 0) {
+                    return gridData.data[0].url;
+                }
+            }
+        } catch (e) {
+            console.error('Error SteamGridDB:', e);
+        }
+        return null;
+    }
+
     async function fetchRichGameMetadata(title, link, platform, rawgKey, sgdbKey) {
         let info = {
             id: 'game_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
@@ -780,9 +860,17 @@ document.addEventListener('DOMContentLoaded', () => {
             hasFullDetails: Boolean(rawgKey || sgdbKey)
         };
 
+        // 1. PRIORIDAD: Carátula vertical HD desde SteamGridDB
+        const verticalCover = await fetchSteamGridCover(title, sgdbKey);
+        if (verticalCover) {
+            info.cover = verticalCover;
+        }
+
+        // 2. Metadatos, fabricante, capturas y fallback de imagen desde RAWG
         if (rawgKey) {
             try {
-                const searchRes = await fetch(`https://api.rawg.io/api/games?key=${rawgKey}&search=${encodeURIComponent(title)}&page_size=1`);
+                const cleanTitle = cleanTitleForSearch(title);
+                const searchRes = await fetch(`https://api.rawg.io/api/games?key=${rawgKey}&search=${encodeURIComponent(cleanTitle)}&page_size=1`);
                 const searchData = await searchRes.json();
                 
                 if (searchData.results && searchData.results.length > 0) {
@@ -791,7 +879,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     info.year = basic.released ? basic.released.split('-')[0] : '';
                     info.genres = basic.genres ? basic.genres.map(g => g.name).slice(0, 3).join(', ') : '';
                     info.metacritic = basic.metacritic;
-                    if (basic.background_image) info.cover = basic.background_image;
+                    
+                    // Solo usar imagen horizontal de RAWG si SteamGridDB no encontró carátula vertical
+                    if (!verticalCover && basic.background_image) {
+                        info.cover = basic.background_image;
+                    }
+                    
                     if (basic.short_screenshots) {
                         info.screenshots = basic.short_screenshots.map(s => s.image).slice(0, 6);
                     }
@@ -811,30 +904,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
             } catch (e) { console.error('Error RAWG:', e); }
-        }
-
-        if (sgdbKey) {
-            try {
-                const proxy = 'https://corsproxy.io/?';
-                const searchUrl = encodeURIComponent(`https://www.steamgriddb.com/api/v2/search/autocomplete/${encodeURIComponent(title)}`);
-                const searchRes = await fetch(proxy + searchUrl, {
-                    headers: { 'Authorization': `Bearer ${sgdbKey}` }
-                });
-                const searchData = await searchRes.json();
-
-                if (searchData.success && searchData.data.length > 0) {
-                    const gameId = searchData.data[0].id;
-                    const gridUrl = encodeURIComponent(`https://www.steamgriddb.com/api/v2/grids/game/${gameId}?dimensions=600x900`);
-                    const gridRes = await fetch(proxy + gridUrl, {
-                        headers: { 'Authorization': `Bearer ${sgdbKey}` }
-                    });
-                    const gridData = await gridRes.json();
-
-                    if (gridData.success && gridData.data.length > 0) {
-                        info.cover = gridData.data[0].url;
-                    }
-                }
-            } catch (e) { console.error('Error SteamGridDB:', e); }
         }
 
         return info;
@@ -900,7 +969,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (filtered.length === 0) {
             gamesGrid.innerHTML = `<div class="empty-state" style="grid-column: 1/-1;">
                 Tu bóveda está vacía.<br>
-                1️⃣ Pulsa <b>"🔑 Configurar APIs"</b> arriba para guardar tus claves de RAWG y SteamGridDB.<br>
+                1️⃣ Pulsa <b>"🔑 Configurar APIs"</b> arriba para guardar tus claves de SteamGridDB y RAWG.<br>
                 2️⃣ Pulsa <b>"📂 Importar TXT"</b>, elige la consola y sube tu archivo.
             </div>`;
             return;
@@ -1005,7 +1074,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Escape') closeModal();
     });
 
-    // Renderizado inicial
     updateUI();
 });
 </script>
