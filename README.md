@@ -1,10 +1,9 @@
 # TeleGames
 
-Biblioteca visual privada de videojuegos conectada a tus backups de Telegram.
+Bóveda visual gaming privada para organizar tus backups de videojuegos alojados en Telegram.
 
-## Cómo publicar en GitHub Pages
-
-1. Crea un repositorio público llamado `tele-games`.
-2. Sube el contenido de este ZIP (incluyendo la carpeta `.github` y `index.html`, pero **nunca** tu archivo `.txt` con enlaces privados).
-3. El flujo de GitHub Actions desplegará automáticamente la web en GitHub Pages al hacer push a `main`.
-4. Accede a tu web desde `https://tu-usuario.github.io/tele-games/`, introduce tus API Keys de RAWG y SteamGridDB y carga tu `.txt` localmente.
+## Características
+- **Multiplataforma:** Importa archivos `.txt` asignándolos a Switch, Switch 2, PS5, PS4, PS3, PC, Xbox o Retro. Crea pestañas automáticamente para cada consola con juegos.
+- **Estilos Gaming:** Selector de 4 temas visuales (Cyberpunk Neon, Crimson Rogue, Matrix Emerald y Synthwave Purple).
+- **Ficha Interactiva (Modal):** Haz clic en cualquier carátula para ver desarrollador, editor, fecha de lanzamiento, galería de capturas, búsqueda directa de gameplay en YouTube, duración en HowLongToBeat y acceso directo a tu enlace privado de Telegram.
+- **Privacidad Total:** Tus claves API y enlaces privados se guardan exclusivamente en el navegador (`localStorage`).

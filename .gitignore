@@ -1,4 +1,3 @@
-# Ignorar archivos privados de juegos y copias locales
 *.txt
 *.json
 .DS_Store
