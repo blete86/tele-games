@@ -1,0 +1,19 @@
+{
+  "name": "TeleGames — Biblioteca Privada de Videojuegos",
+  "short_name": "TeleGames",
+  "description": "Gestor 100% Client-Side de backups de videojuegos alojados en Telegram.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
